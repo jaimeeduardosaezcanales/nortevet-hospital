@@ -1,3 +1,4 @@
+import { EQUIPO } from "@/data/equipo";
 import { esEspecie, esEtapa } from "@/data/tipos";
 import { servicioPorId } from "@/data/servicios";
 import { formatearMovil } from "@/lib/telefono";
@@ -76,6 +77,8 @@ export function borradorInicial(q: URLSearchParams): Borrador {
     if (b.especie) b.servicioId = "";
   }
   b.motivo = q.get("motivo")?.slice(0, 500) || b.motivo;
+  const profesional = q.get("profesional");
+  if (EQUIPO.some((p) => p.agenda && p.id === profesional)) b.profesionalId = profesional!;
   b.telefono = formatearMovil(b.telefono);
   return b;
 }

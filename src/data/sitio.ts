@@ -15,7 +15,7 @@ export const SITE = {
   region: "Región de Los Ríos",
   sector: "Isla Teja, Valdivia",
   /** Centro del sector, no una dirección: es un hospital conceptual. */
-  geo: { lat: -39.8133, lng: -73.2538 },
+  geo: { lat: -39.809, lng: -73.2595 },
   /** Un hospital que no existe no debe aparecer en Google. */
   indexar: process.env.NEXT_PUBLIC_INDEXAR === "1",
 } as const;

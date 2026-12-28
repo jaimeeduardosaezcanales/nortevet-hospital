@@ -221,7 +221,7 @@ export default function Inicio() {
       </section>
 
       <section className="shell seccion">
-        <h2 className="titulo-l max-w-2xl">Un año de cuidados en cuotas iguales</h2>
+        <h2 className="titulo-l max-w-2xl">Un año de controles sin sorpresas</h2>
         <p className="mt-4 mb-10 max-w-xl text-on-surface-variant">
           Elige especie y etapa. Comparamos el plan con lo que pagarías por separado.
         </p>

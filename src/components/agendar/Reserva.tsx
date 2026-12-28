@@ -364,7 +364,8 @@ function Formulario({ q }: { q: URLSearchParams }) {
 
 export function Progreso({ paso }: { paso: number }) {
   return (
-    <ol aria-label="Avance de la reserva" className="no-imprimir grid grid-cols-5 gap-1.5 sm:gap-3">
+    <div className="no-imprimir">
+      <ol aria-label="Avance de la reserva" className="grid grid-cols-5 gap-1.5 sm:gap-3">
       {TITULOS.map((t, i) => (
         <li key={t} aria-current={i === paso ? "step" : undefined}>
           <span aria-hidden="true" className={`block h-1.5 transition-colors ${i <= paso ? "bg-primary" : "bg-border"}`} />
@@ -372,10 +373,13 @@ export function Progreso({ paso }: { paso: number }) {
             {i < paso && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
             {t}
           </span>
-          {i === paso && <span className="mt-2 block text-sm font-semibold whitespace-nowrap text-primary sm:hidden">{t}</span>}
         </li>
       ))}
-    </ol>
+      </ol>
+      <p className="mt-2 text-sm font-semibold text-primary sm:hidden">
+        Paso {paso + 1} de {TITULOS.length}: {TITULOS[paso].toLowerCase()}
+      </p>
+    </div>
   );
 }
 
@@ -518,28 +522,28 @@ function Resumen({ d, irA, paso }: { d: Borrador; irA: (p: number) => void; paso
     <aside aria-label="Resumen de la reserva" className="lg:col-span-5">
       <div className="rounded-lg border border-border bg-surface p-6 sm:p-7 lg:sticky lg:top-36">
         <h2 className="titulo-m">Tu reserva</h2>
-        <dl className="mt-4">
+        <ul className="mt-4">
           {filas.map((f) => (
-            <div key={f.que} className="flex min-h-14 items-center justify-between gap-4 border-t border-border py-2">
+            <li key={f.que} className="flex min-h-14 items-center justify-between gap-4 border-t border-border py-2">
               <div>
-                <dt className="text-sm text-outline">{f.que}</dt>
-                <dd className={f.valor ? "font-semibold first-letter:uppercase" : "text-outline"}>{f.valor || "Por elegir"}</dd>
+                <p className="text-sm text-outline">{f.que}</p>
+                <p className={f.valor ? "font-semibold first-letter:uppercase" : "text-outline"}>{f.valor || "Por elegir"}</p>
               </div>
               {f.valor && f.paso < paso && (
                 <button type="button" onClick={() => irA(f.paso)} className="enlace min-h-11 px-1">
                   Cambiar<span className="sr-only"> {f.que.toLowerCase()}</span>
                 </button>
               )}
-            </div>
+            </li>
           ))}
-          <div className="flex items-end justify-between gap-4 border-t border-border-strong pt-4">
-            <dt>
+          <li className="flex items-end justify-between gap-4 border-t border-border-strong pt-4">
+            <p>
               Valor desde
               {s && <span className="block text-sm text-outline">{duracion(s.duracionMin)}</span>}
-            </dt>
-            <dd className="titulo-m font-display font-medium">{s ? formatoClp(s.desde) : "$0"}</dd>
-          </div>
-        </dl>
+            </p>
+            <p className="titulo-m font-display font-medium">{s ? formatoClp(s.desde) : "$0"}</p>
+          </li>
+        </ul>
         {s && (
           <p className="mt-5 border-t border-border pt-4 text-on-surface-variant">
             <span className="font-semibold text-on-surface">Antes de venir. </span>

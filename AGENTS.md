@@ -1,22 +1,39 @@
-# NorteVet — Reglas de Ingeniería (Studio Onyx)
+# NorteVet: reglas del proyecto (Studio Onyx)
 
-Generado con **Onyx Web Generator v2.0** · Vertical: `clinic` · Preset: `Clinic Editorial`.
+Hospital veterinario **conceptual** en Valdivia. Es una muestra comercial de Studio Onyx, no un cliente.
 
-## Stack y Reglas Base
-- **Next.js 16 (App Router) + React 19 + Tailwind CSS v4 (CSS-first)**. No existe `tailwind.config.js`; todos los tokens viven en `src/app/globals.css`.
-- **Ramas de trabajo**: Todo cambio se hace y commitea en `develop`. `main` es producción (Vercel despliega solo desde `main`).
-- **Verificación obligatoria antes de cerrar**: `npm run verify` (`typecheck` + `lint` + `build`).
-- **No inventar métricas, precios ni testimonios**: todo dato comercial publicado debe ser real y verificable.
+## Base
+- Next.js 16 (App Router), React 19, Tailwind CSS v4 sin `tailwind.config.js`. Todo se trabaja en `develop`; `main` publica en Vercel.
+- Antes de cerrar un cambio: `npm run verify` (tipos, lint, pruebas y build).
+- Los módulos de `src/data` y `src/lib` se importan entre sí con ruta relativa y extensión `.ts`: así corren con `node --test`.
 
-## Sistema Visual (Clinic Editorial)
-- Usa exclusivamente los tokens semánticos (`bg-bg`, `bg-surface`, `text-on-surface`, `text-on-surface-variant`, `border-ghost`, `bg-primary`, `text-accent`).
-- No hardcodees colores hex en componentes.
-- Usa sombra suave únicamente en tarjetas destacadas.
+## Datos: una sola fuente
+- Precios, planes, equipo, horarios, triaje y preguntas viven en `src/data/`. Ningún precio se escribe en una página.
+- El ahorro de cada plan se calcula desde los aranceles (`calcularPlan`).
 
-## Invariantes Clínicas (Nicho 1)
-- Ingesta a Clinyx (`/api/leads/ingest`) siempre exige consentimiento Ley 21.719.
-- Abonos anti no-show vía Mercado Pago con validación criptográfica HMAC-SHA256 en `/api/webhook/mercadopago`.
-- No publicar datos de pacientes ni fotos clínicas sin autorización explícita.
+## Honestidad (Ley 19.496)
+- Se mantiene visible que es una demostración: pie de página, `/urgencias`, `/equipo` y comprobante de reserva.
+- Equipo con iniciales, nunca con fotos de personas reales. Relatos rotulados como ilustrativos, sin estrellas ni cifras.
+- «Protocolo Cat-Friendly», nunca «certificado»: esa certificación existe y NorteVet no la tiene.
+- El sitio va `noindex` salvo `NEXT_PUBLIC_INDEXAR=1`.
+
+## Dominio
+- Vocabulario veterinario: tutor o tutora, mascota, paciente canino o felino.
+- Normas que aplican: Ley 21.020 (tenencia responsable) y Ley 21.719 (datos personales). Las de medicina humana, no.
+- El triaje orienta, no diagnostica ni indica remedios. Ante la duda, sube de nivel.
+
+## Diseño
+- Tokens en `src/app/globals.css`; `tests/base.test.ts` mide sus contrastes. Sin colores sueltos en componentes.
+- El rojo (`urgent`) es solo para urgencias y triaje crítico. Los errores de formulario usan `accent`.
+- JetBrains Mono solo en cifras clínicas, códigos y horas.
+- Fotos en `public/images`, con autor y licencia en `docs/fotos.md`.
+
+## Integraciones
+- Reservas y contacto: `POST /api/leads/ingest`, con el contrato de ClinyxApp (`servicio`, `consentimientoEl`, `versionConsentimiento`).
+- Abono: el monto lo pone el servidor. «Aprobado» solo se muestra si Mercado Pago lo confirma.
+- Webhook: HMAC-SHA256; sin clave configurada, rechaza.
+- Sin credenciales, todo funciona en modo demostración y la pantalla lo dice.
+- No hay agenda compartida: las horas ocupadas son simuladas y no impiden una doble reserva. Un cliente real necesita base de datos.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
