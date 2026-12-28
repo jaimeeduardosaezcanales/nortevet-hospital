@@ -28,7 +28,7 @@ export function TablaPlanes() {
             {ETAPAS.map((e) => (
               <th key={e.id} scope="col" className="pb-3 text-center text-sm font-semibold sm:text-base">
                 {e.label(especie)}
-                <span className="block text-xs font-normal text-on-surface-variant tabular-nums sm:text-sm">{formatoClp(planes[e.id].mensual)}</span>
+                <span className="block text-xs font-normal text-on-surface-variant sm:text-sm">{formatoClp(planes[e.id].mensual)}</span>
               </th>
             ))}
           </tr>
@@ -42,7 +42,7 @@ export function TablaPlanes() {
               {ETAPAS.map((e) => {
                 const n = cantidad(s.id, e.id);
                 return (
-                  <td key={e.id} className={`text-center tabular-nums ${n ? "text-lg font-semibold text-primary" : "text-outline"}`}>
+                  <td key={e.id} className={`text-center ${n ? "text-lg font-semibold text-primary" : "text-outline"}`}>
                     {n ?? <span aria-label="No incluido">–</span>}
                   </td>
                 );

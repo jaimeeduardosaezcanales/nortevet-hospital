@@ -24,8 +24,11 @@ Hospital veterinario **conceptual** en Valdivia. Es una muestra comercial de Stu
 
 ## Diseño
 - Tokens en `src/app/globals.css`; `tests/base.test.ts` mide sus contrastes. Sin colores sueltos en componentes.
+- Idea: perros en amarillo (`perro`), gatos en azul (`gato`, `gato-noche`), los dos colores que mejor distingue un perro. Se usan en bloques grandes, no como detalle.
+- Una sola familia, Schibsted Grotesk: títulos en 800, texto en 400. Sin `tabular-nums`: separa los puntos de los precios.
+- Radios: botones en píldora, campos 14 px, bloques 28 px. Sin sombras ni barras de color al costado de las cajas.
+- Fotos de animales sobre fondo liso amarillo o azul, con el bloque del mismo color. No mezclar con fotos de ambiente.
 - El rojo (`urgent`) es solo para urgencias y triaje crítico. Los errores de formulario usan `accent`.
-- JetBrains Mono solo en cifras clínicas, códigos y horas.
 - Fotos en `public/images`, con autor y licencia en `docs/fotos.md`.
 
 ## Integraciones

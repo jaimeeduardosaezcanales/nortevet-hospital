@@ -3,10 +3,10 @@ import { FAQ } from "@/data/faq";
 
 export function Preguntas({ items = FAQ }: { items?: readonly { q: string; a: string }[] }) {
   return (
-    <div className="border-t border-border-strong">
+    <div className="border-t-2 border-on-surface">
       {items.map((p) => (
         <details key={p.q} className="group border-b border-border">
-          <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-4 text-lg font-semibold [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-16 list-none items-center justify-between gap-6 py-4 text-lg font-bold [&::-webkit-details-marker]:hidden">
             {p.q}
             <Plus className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-45" aria-hidden="true" />
           </summary>

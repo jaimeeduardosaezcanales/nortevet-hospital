@@ -1,33 +1,41 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   NORTEVET · Clinic Editorial
-   Los contrastes se miden en tests/contraste.test.ts: si cambias un color aquí,
-   esa prueba avisa cuando un par baja de 4.5:1.
+   NORTEVET · Perros en amarillo, gatos en azul
+   Son los dos colores que mejor distingue un perro, y dividen el sitio igual
+   que el edificio: dos recorridos que nunca se cruzan.
+   Los contrastes se miden en tests/base.test.ts.
    El rojo (--urgent) es exclusivo de urgencias y triaje crítico.
    ========================================================================= */
 :root {
-  --bg: #fafaf8;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-alt: #eef4f2;
-  --on-surface: #10201d;
-  --on-surface-variant: #3b4d47;
-  --outline: #586963;
+  --surface-alt: #eaf3fc;
+  --on-surface: #0a2148;
+  --on-surface-variant: #3d4f6e;
+  --outline: #53637f;
 
-  --primary: #0f5c54;
-  --primary-deep: #0b3b36;
+  --primary: #0a5bbd;
+  --primary-deep: #0a2148;
   --on-primary: #ffffff;
-  --on-deep: #e6f0ed;
-  --on-deep-variant: #b4cbc5;
+  --on-deep: #f2f7ff;
+  --on-deep-variant: #b5c7e6;
 
-  --accent: #9a5216;
-  --urgent: #b91c1c;
-  --urgent-surface: #fef2f2;
+  /* Color de cada especie. Los tonos salen del fondo de sus fotos. */
+  --perro: #fbcb0a;
+  --perro-suave: #fff3c4;
+  --gato: #017bce;
+  --gato-noche: #2f60b2;
+
+  --accent: #a3420b;
+  --urgent: #c4161c;
+  --urgent-surface: #fff0f0;
   --triage-orange: #b04a08;
   --triage-yellow: #7a5f00;
+  --triage-green: #1d6b3a;
 
-  --border: #d9e1dd;
-  --border-strong: #82938d;
+  --border: #d5e0ee;
+  --border-strong: #7d8fae;
 
   color-scheme: light;
 }
@@ -49,22 +57,28 @@
   --color-urgent-surface: var(--urgent-surface);
   --color-triage-orange: var(--triage-orange);
   --color-triage-yellow: var(--triage-yellow);
+  --color-triage-green: var(--triage-green);
+  --color-perro: var(--perro);
+  --color-perro-suave: var(--perro-suave);
+  --color-gato: var(--gato);
+  --color-gato-noche: var(--gato-noche);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
 
-  --font-display: var(--font-fraunces), Georgia, serif;
-  --font-sans: var(--font-jakarta), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-schibsted), system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-schibsted), system-ui, sans-serif;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
+  /* Botones en píldora, campos 14 px, bloques 28 px. */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 8.5rem;
+    scroll-padding-top: 6.5rem;
   }
   body {
     background: var(--bg);
@@ -77,8 +91,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-wrap: balance;
   }
   p,
@@ -102,31 +116,41 @@
     font-size: 1rem;
   }
   :is(a, button, input, select, textarea, summary):focus-visible {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--on-surface);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px #fff;
+  }
+  ::selection {
+    background: var(--perro);
+    color: var(--on-surface);
   }
 }
 
 @layer components {
   .shell {
-    width: min(1280px, 100% - 2.5rem);
+    width: min(1320px, 100% - 2.5rem);
     margin-inline: auto;
   }
   .seccion {
-    padding-block: clamp(4rem, 8vw, 7rem);
+    padding-block: clamp(4.5rem, 9vw, 8rem);
   }
   .titulo-xl {
-    font-size: clamp(2.6rem, 5.6vw, 4.75rem);
-    line-height: 1.02;
-    letter-spacing: -0.035em;
+    font-size: clamp(2.5rem, 5.9vw, 5.25rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.04em;
   }
   .titulo-l {
-    font-size: clamp(1.95rem, 3.6vw, 3rem);
-    line-height: 1.1;
+    font-size: clamp(2rem, 4.2vw, 3.6rem);
+    font-weight: 800;
+    line-height: 1.03;
+    letter-spacing: -0.035em;
   }
   .titulo-m {
-    font-size: clamp(1.25rem, 1.8vw, 1.5rem);
-    line-height: 1.25;
+    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
   }
   .boton {
     display: inline-flex;
@@ -134,10 +158,10 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    border-radius: var(--radius-md);
-    border: 1px solid transparent;
-    padding: 0.6rem 1.35rem;
-    font-weight: 600;
+    border-radius: 999px;
+    border: 2px solid transparent;
+    padding: 0.6rem 1.5rem;
+    font-weight: 700;
     text-align: center;
     transition:
       background-color 160ms ease,
@@ -159,16 +183,16 @@
     color: #fff;
   }
   .boton-urgente:hover {
-    background: #991616;
+    background: #9d1016;
   }
   .boton-linea {
-    border-color: var(--border-strong);
-    background: var(--surface);
+    border-color: var(--on-surface);
+    background: transparent;
     color: var(--on-surface);
   }
   .boton-linea:hover {
-    border-color: var(--primary);
-    color: var(--primary);
+    background: var(--on-surface);
+    color: #fff;
   }
   .enlace {
     font-weight: 600;
@@ -179,6 +203,9 @@
   }
   .enlace:hover {
     text-decoration-thickness: 2px;
+  }
+  .boton:active {
+    transform: translateY(1px);
   }
   .campo {
     width: 100%;
@@ -196,15 +223,15 @@
   /* Opción tipo botón sobre un radio nativo. */
   .opcion {
     display: flex;
-    min-height: 2.9rem;
+    min-height: 3rem;
     align-items: center;
     justify-content: center;
-    border: 1px solid var(--border-strong);
+    border: 1.5px solid var(--border-strong);
     border-radius: var(--radius-md);
     background: var(--surface);
     padding: 0.45rem 0.9rem;
     text-align: center;
-    font-weight: 500;
+    font-weight: 600;
     transition: background-color 140ms ease;
   }
   .opcion:hover {
@@ -216,7 +243,7 @@
     color: var(--on-primary);
   }
   input:focus-visible + .opcion {
-    outline: 3px solid var(--accent);
+    outline: 3px solid var(--on-surface);
     outline-offset: 2px;
   }
   input:disabled + .opcion {
@@ -256,5 +283,17 @@
   }
   body {
     background: #fff;
+  }
+}
+
+/* Entrada de la portada: los dos retratos se asientan en su puerta. */
+@media (prefers-reduced-motion: no-preference) {
+  .acercar {
+    animation: acercar 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes acercar {
+  from {
+    transform: scale(1.09);
   }
 }

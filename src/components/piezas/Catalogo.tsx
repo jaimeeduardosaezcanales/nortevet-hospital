@@ -93,7 +93,7 @@ export function Catalogo({ inicial = "todas" }: { inicial?: Especie | "todas" })
                     className="flex min-h-11 w-full items-center justify-between gap-4 text-left hover:text-primary aria-pressed:font-semibold aria-pressed:text-primary"
                   >
                     {c.label}
-                    <span className="text-sm text-outline tabular-nums">{cuantos}</span>
+                    <span className="text-sm text-outline">{cuantos}</span>
                   </button>
                 </li>
               );

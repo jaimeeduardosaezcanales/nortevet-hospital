@@ -1,8 +1,6 @@
-import { Fraunces, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", axes: ["opsz"] });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta", display: "swap" });
-/** Solo para cifras clínicas, códigos de reserva y horas. */
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", display: "swap" });
+/** Una sola familia: títulos en 800, texto en 400. */
+const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
 
-export const fontVariables = `${fraunces.variable} ${jakarta.variable} ${jetbrains.variable}`;
+export const fontVariables = schibsted.variable;

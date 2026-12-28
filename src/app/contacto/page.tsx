@@ -49,7 +49,7 @@ export default function Contacto() {
                   <span className="font-semibold">{h.dias}</span>
                   <span className="block text-on-surface-variant">{h.detalle}</span>
                 </dt>
-                <dd className="shrink-0 tabular-nums">{h.horas}</dd>
+                <dd className="shrink-0">{h.horas}</dd>
               </div>
             ))}
           </dl>

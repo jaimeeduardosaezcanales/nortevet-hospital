@@ -32,7 +32,7 @@ export function TarjetaCarnet({ paciente }: { paciente: PacienteDemo }) {
           <Foto nombre={paciente.foto} alt={paciente.alt} sizes="180px" />
         </div>
         <div className="flex flex-col justify-center bg-primary-deep p-5 text-on-deep sm:p-6">
-          <p className="titulo-l font-display font-medium">{paciente.nombre}</p>
+          <p className="titulo-l font-display">{paciente.nombre}</p>
           <p className="mt-1 text-on-deep-variant">{paciente.ficha}</p>
           <p className="mt-3 text-sm">
             Microchip <span className="font-mono whitespace-nowrap">{paciente.microchip}</span>
@@ -48,7 +48,7 @@ export function TarjetaCarnet({ paciente }: { paciente: PacienteDemo }) {
             </span>
             <span
               className={`shrink-0 rounded-sm px-2.5 py-1 text-sm font-semibold ${
-                v.proxima <= PRONTO ? "bg-accent text-on-primary" : "bg-surface-alt text-primary"
+                v.proxima <= PRONTO ? "bg-perro text-on-surface" : "bg-surface-alt text-primary"
               }`}
             >
               {v.proxima <= PRONTO ? `Faltan ${v.proxima} días` : "Al día"}

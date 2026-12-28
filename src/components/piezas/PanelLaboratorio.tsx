@@ -8,7 +8,7 @@ export function PanelLaboratorio({ paciente }: { paciente: PacienteDemo }) {
     <table className="w-full text-left">
       <caption className="pb-4 text-left font-semibold">
         Resultado de {paciente.nombre}
-        <span className="block text-sm font-normal text-outline">Ejemplo ilustrativo. La franja verde es el rango de referencia.</span>
+        <span className="block text-sm font-normal text-outline">Ejemplo ilustrativo. La franja azul es el rango de referencia.</span>
       </caption>
       <thead className="sr-only">
         <tr>

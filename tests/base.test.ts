@@ -109,7 +109,7 @@ test("contrastes WCAG AA", () => {
     return (x + 0.05) / (y + 0.05);
   };
   const pares: [string, string, number][] = [
-    ...["on-surface", "on-surface-variant", "outline", "primary", "accent", "urgent", "triage-orange", "triage-yellow"].flatMap(
+    ...["on-surface", "on-surface-variant", "outline", "primary", "accent", "urgent", "triage-orange", "triage-yellow", "triage-green"].flatMap(
       (t) => ["bg", "surface", "surface-alt"].map((f): [string, string, number] => [t, f, 4.5]),
     ),
     ["urgent", "urgent-surface", 4.5],
@@ -117,6 +117,11 @@ test("contrastes WCAG AA", () => {
     ["on-primary", "primary", 4.5],
     ["on-deep", "primary-deep", 7],
     ["on-deep-variant", "primary-deep", 4.5],
+    ["on-surface", "perro", 7],
+    ["on-surface-variant", "perro", 4.5],
+    ["primary", "perro", 3],
+    ["on-primary", "gato-noche", 4.5],
+    ["on-primary", "urgent", 4.5],
     ["border-strong", "surface", 3],
   ];
   for (const [a, b, min] of pares) assert.ok(razon(a, b) >= min, `${a} sobre ${b}: ${razon(a, b).toFixed(2)}`);
