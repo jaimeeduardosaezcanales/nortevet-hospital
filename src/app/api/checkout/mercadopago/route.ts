@@ -1,55 +1,34 @@
-import { NextResponse } from "next/server";
+import { z } from "zod";
+import { servicioPorId } from "../../../../data/servicios.ts";
+import { SITE } from "../../../../data/sitio.ts";
+import { CODIGO_RE } from "../../../../lib/codigo.ts";
+import { crearPreferencia } from "../../../../lib/mercadopago.ts";
+import { falla, leerJson, superaLimite } from "../../../../lib/peticion.ts";
+
+/* El navegador solo dice qué reserva es. El monto y el título los pone el servidor. */
+const PEDIDO = z.object({
+  codigo: z.string().regex(CODIGO_RE),
+  servicioId: z.string().refine((id) => servicioPorId(id)?.modo === "agenda"),
+});
 
 export async function POST(req: Request) {
+  if (superaLimite(req)) return falla(429, "Recibimos varios intentos seguidos. Espera unos minutos.");
+  const pedido = PEDIDO.safeParse(await leerJson(req));
+  if (!pedido.success) return falla(400, "No reconocemos esa reserva.");
+  const { codigo, servicioId } = pedido.data;
+
   const token = process.env.MERCADOPAGO_ACCESS_TOKEN;
-  if (!token) {
-    return NextResponse.json(
-      { error: "Mercado Pago no está configurado en este entorno." },
-      { status: 503 }
-    );
-  }
+  if (!token) return Response.json({ ok: true, modo: "demo", url: `/agendar/confirmacion?codigo=${codigo}&abono=1` });
 
   try {
-    const body = (await req.json()) as { nombre?: string; email?: string; tratamiento?: string };
-    const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
-    const amount = Number(process.env.NEXT_PUBLIC_ABONO_MONTO_CLP || 15000);
-
-    const mpRes = await fetch("https://api.mercadopago.com/checkout/preferences", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${token}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        items: [
-          {
-            title: `Abono reserva — ${body.tratamiento || "Evaluación Clínica"}`,
-            quantity: 1,
-            currency_id: "CLP",
-            unit_price: amount,
-          },
-        ],
-        payer: {
-          name: body.nombre || undefined,
-          email: body.email || undefined,
-        },
-        back_urls: {
-          success: `${siteUrl}/?reserva=confirmada`,
-          failure: `${siteUrl}/?reserva=fallida`,
-          pending: `${siteUrl}/?reserva=pendiente`,
-        },
-        auto_return: "approved",
-        notification_url: `${siteUrl}/api/webhook/mercadopago`,
-      }),
+    const url = await crearPreferencia(token, {
+      codigo,
+      titulo: `Abono ${SITE.name}: ${servicioPorId(servicioId)!.nombre}`,
+      siteUrl: SITE.url,
     });
-
-    const data = (await mpRes.json()) as { init_point?: string };
-    if (!mpRes.ok || !data.init_point) {
-      return NextResponse.json({ error: "No se pudo crear la preferencia de pago." }, { status: 502 });
-    }
-
-    return NextResponse.json({ init_point: data.init_point });
-  } catch {
-    return NextResponse.json({ error: "Error creando el abono." }, { status: 400 });
+    if (url) return Response.json({ ok: true, modo: "real", url });
+  } catch (e) {
+    console.error("Mercado Pago no respondió", e instanceof Error ? e.name : "error");
   }
+  return falla(502, "Tu hora está reservada, pero no pudimos abrir el pago.");
 }

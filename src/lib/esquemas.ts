@@ -18,15 +18,15 @@ const tutor = {
   consentimiento: z.literal(true, { error: "Necesitamos tu autorización para gestionar la atención." }),
 };
 
-export const PASO_SERVICIO = z.object({
+const PASO_SERVICIO = z.object({
+  especie: z.enum(["perro", "gato"], { error: "Elige si es perro o gato." }),
   servicioId: z
     .string({ error: "Elige una atención." })
     .refine((id) => servicioPorId(id)?.modo === "agenda", "Elige una atención que se reserve con hora."),
 });
 
-export const PASO_MASCOTA = z.object({
+const PASO_MASCOTA = z.object({
   mascota: linea("Escribe el nombre de tu mascota.", 40),
-  especie: z.enum(["perro", "gato"], { error: "Elige si es perro o gato." }),
   sexo: z.enum(["hembra", "macho"], { error: "Elige una opción." }),
   etapa: z.enum(["cachorro", "adulto", "senior"], { error: "Elige una etapa." }),
   peso: z.string().trim().regex(/^(\d{1,3}([.,]\d{1,2})?)?$/, "Escribe solo el número, por ejemplo 12,5.").default(""),
@@ -34,7 +34,7 @@ export const PASO_MASCOTA = z.object({
   motivo: linea("Cuéntanos brevemente el motivo.", 500),
 });
 
-export const PASO_FECHA = z.object({
+const PASO_FECHA = z.object({
   fecha: z.string({ error: "Elige un día." }).regex(/^\d{4}-\d{2}-\d{2}$/, "Elige un día."),
   hora: z.string({ error: "Elige una hora." }).regex(/^\d{2}:\d{2}$/, "Elige una hora."),
   profesionalId: z
@@ -43,11 +43,18 @@ export const PASO_FECHA = z.object({
     .refine((id) => id === "" || EQUIPO.some((p) => p.id === id && p.agenda), "Elige un profesional de la lista."),
 });
 
-export const PASO_TUTOR = z.object({
+const PASO_TUTOR = z.object({
   ...tutor,
   rut: z.string({ error: "Escribe tu RUT." }).refine(validarRut, "Revisa el RUT: el dígito verificador no calza."),
   abono: z.boolean().default(false),
 });
+
+const calzaEspecie = (r: { servicioId: string; especie: "perro" | "gato" }) =>
+  servicioPorId(r.servicioId)?.especies.includes(r.especie) ?? false;
+const NO_CALZA = { path: ["servicioId"], error: "Esa atención no corresponde a la especie elegida." };
+
+/** Validación de cada paso del formulario, en orden. */
+export const PASOS = [PASO_SERVICIO.refine(calzaEspecie, NO_CALZA), PASO_MASCOTA, PASO_FECHA, PASO_TUTOR] as const;
 
 export const RESERVA = z
   .object({
@@ -57,10 +64,7 @@ export const RESERVA = z
     ...PASO_FECHA.shape,
     ...PASO_TUTOR.shape,
   })
-  .refine((r) => servicioPorId(r.servicioId)?.especies.includes(r.especie), {
-    path: ["servicioId"],
-    error: "Esa atención no corresponde a la especie elegida.",
-  });
+  .refine(calzaEspecie, NO_CALZA);
 
 export const CONTACTO = z.object({
   tipo: z.literal("contacto"),
