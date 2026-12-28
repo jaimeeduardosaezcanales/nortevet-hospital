@@ -11,9 +11,9 @@ const SALAS: { nombre: string; detalle: string; tipo: "gato" | "perro" | "comun"
 ];
 
 const TONO = {
-  gato: "bg-gato-noche text-on-primary",
+  gato: "bg-gato text-on-primary",
   perro: "bg-perro",
-  comun: "bg-surface-alt",
+  comun: "bg-surface",
   urgencia: "bg-urgent text-on-primary",
 };
 
@@ -24,7 +24,7 @@ export function PlanoSalas() {
       <ul className="grid grid-cols-3 gap-1.5 overflow-hidden rounded-lg sm:gap-2">
         {SALAS.map((s) => (
           <li key={s.nombre} className={`flex min-h-30 flex-col justify-end p-3 sm:min-h-40 sm:p-5 ${TONO[s.tipo]}`}>
-            <span className="text-sm leading-tight font-bold sm:text-lg">{s.nombre}</span>
+            <span className="text-sm leading-tight font-semibold sm:text-lg">{s.nombre}</span>
             <span className="mt-1 text-xs leading-tight sm:text-sm">{s.detalle}</span>
           </li>
         ))}

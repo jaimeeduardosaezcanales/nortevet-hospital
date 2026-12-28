@@ -27,7 +27,7 @@ export function SelectorPlan({ completo = false }: { completo?: boolean }) {
           onChange={setEtapa}
           columnas="grid-cols-3"
         />
-        <div aria-live="polite" className="border-t-2 border-on-surface/15 pt-6">
+        <div aria-live="polite" className="border-t border-border pt-6">
           <p className="text-on-surface-variant">
             Plan {especie} {nombreEtapa}
           </p>
@@ -67,8 +67,8 @@ export function SelectorPlan({ completo = false }: { completo?: boolean }) {
           ))}
         </ul>
         <div className="mt-6 space-y-4">
-          <Barra etiqueta="Por separado" valor={plan.suelto} ancho={100} clase="bg-border" />
-          <Barra etiqueta="Con el plan" valor={plan.anual} ancho={proporcion} clase="bg-primary" />
+          <Barra etiqueta="Por separado" valor={plan.suelto} ancho={100} clase="bg-border-strong" />
+          <Barra etiqueta="Con el plan" valor={plan.anual} ancho={proporcion} clase="bg-perro" />
         </div>
         <p className="mt-6 text-lg">
           {plan.ahorro > 0 ? (

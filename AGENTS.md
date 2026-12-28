@@ -24,10 +24,11 @@ Hospital veterinario **conceptual** en Valdivia. Es una muestra comercial de Stu
 
 ## Diseño
 - Tokens en `src/app/globals.css`; `tests/base.test.ts` mide sus contrastes. Sin colores sueltos en componentes.
-- Idea: perros en amarillo (`perro`), gatos en azul (`gato`, `gato-noche`), los dos colores que mejor distingue un perro. Se usan en bloques grandes, no como detalle.
-- Una sola familia, Schibsted Grotesk: títulos en 800, texto en 400. Sin `tabular-nums`: separa los puntos de los precios.
-- Radios: botones en píldora, campos 14 px, bloques 28 px. Sin sombras ni barras de color al costado de las cajas.
-- Fotos de animales sobre fondo liso amarillo o azul, con el bloque del mismo color. No mezclar con fotos de ambiente.
+- Dirección aprobada por Jaime el 2026-12-28, según su referencia (tienda PawNest): estudio gris claro, palabra gigante de grafito a cobre y perro y gato recortados delante. Maqueta: `docs/maquetas/portada-estudio.html`.
+- Botones y enlaces en tinta (`primary`). Naranja solo en el logo. Gatos en grafito (`gato`), perros en cobre (`perro`), los dos extremos del degradado.
+- Figtree en 600 para títulos y 400 para texto; Saira Semi Condensed solo en la palabra de la portada. Sin `tabular-nums`: separa los puntos de los precios.
+- Radios: botones en píldora, campos 14 px, bloques 28 px. Sin barras de color al costado de las cajas. La única sombra es la del piso de la portada.
+- Los recortes `recorte-*.webp` se generan con `node scripts/recortes.mjs`; no editarlos a mano. Fotos de ambiente en tonos neutros; la del pabellón va en gris.
 - El rojo (`urgent`) es solo para urgencias y triaje crítico. Los errores de formulario usan `accent`.
 - Fotos en `public/images`, con autor y licencia en `docs/fotos.md`.
 

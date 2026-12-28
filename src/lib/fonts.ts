@@ -1,6 +1,7 @@
-import { Schibsted_Grotesk } from "next/font/google";
+import { Figtree, Saira_Semi_Condensed } from "next/font/google";
 
-/** Una sola familia: títulos en 800, texto en 400. */
-const schibsted = Schibsted_Grotesk({ subsets: ["latin"], variable: "--font-schibsted", display: "swap" });
+/** Figtree para todo el sitio. Saira solo para la palabra gigante de la portada. */
+const figtree = Figtree({ subsets: ["latin"], variable: "--font-figtree", display: "swap" });
+const saira = Saira_Semi_Condensed({ subsets: ["latin"], weight: "800", variable: "--font-saira", display: "swap" });
 
-export const fontVariables = schibsted.variable;
+export const fontVariables = `${figtree.variable} ${saira.variable}`;

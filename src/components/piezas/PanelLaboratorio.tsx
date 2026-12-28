@@ -8,7 +8,7 @@ export function PanelLaboratorio({ paciente }: { paciente: PacienteDemo }) {
     <table className="w-full text-left">
       <caption className="pb-4 text-left font-semibold">
         Resultado de {paciente.nombre}
-        <span className="block text-sm font-normal text-outline">Ejemplo ilustrativo. La franja azul es el rango de referencia.</span>
+        <span className="block text-sm font-normal text-outline">Ejemplo ilustrativo. La franja cobre es el rango de referencia.</span>
       </caption>
       <thead className="sr-only">
         <tr>
@@ -34,7 +34,7 @@ export function PanelLaboratorio({ paciente }: { paciente: PacienteDemo }) {
                   Dentro del rango de {numero.format(l.min)} a {numero.format(l.max)}
                 </span>
                 <span aria-hidden="true" className="relative block h-2 rounded-full bg-surface-alt">
-                  <span className="absolute inset-y-0 left-[22.2%] w-[55.6%] bg-primary/35" />
+                  <span className="absolute inset-y-0 left-[22.2%] w-[55.6%] bg-perro" />
                   <span className="absolute -top-1 h-4 w-1 -translate-x-1/2 rounded-full bg-on-surface" style={{ left: `${pos}%` }} />
                 </span>
               </td>

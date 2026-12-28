@@ -1,6 +1,6 @@
 /* Descarga las fotos de Unsplash y las deja en public/images como WebP.
      node scripts/fotos.mjs */
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import sharp from "sharp";
 
 const FOTOS = [
@@ -29,7 +29,8 @@ const filas = await Promise.all(
   }),
 );
 
+const recortes = (await readFile("docs/fotos.md", "utf8")).split("## Recortes de la portada")[1];
 await writeFile(
   "docs/fotos.md",
-  `# Fotos\n\nTodas de Unsplash, con su [licencia gratuita](https://unsplash.com/license) (uso comercial permitido).\nSe generan con \`node scripts/fotos.mjs\`.\n\n| Archivo | Autor | Página |\n|---|---|---|\n${filas.join("\n")}\n`,
+  `# Fotos\n\nTodas de Unsplash, con su [licencia gratuita](https://unsplash.com/license) (uso comercial permitido).\nSe generan con \`node scripts/fotos.mjs\`.\n\n| Archivo | Autor | Página |\n|---|---|---|\n${filas.join("\n")}\n\n## Recortes de la portada${recortes}`,
 );

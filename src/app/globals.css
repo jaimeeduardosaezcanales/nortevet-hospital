@@ -1,31 +1,34 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   NORTEVET · Perros en amarillo, gatos en azul
-   Son los dos colores que mejor distingue un perro, y dividen el sitio igual
-   que el edificio: dos recorridos que nunca se cruzan.
+   NORTEVET · Estudio
+   Un estudio gris claro, letras que van de grafito a cobre y un naranja puntual.
+   El mismo degradado ordena el edificio: gatos en grafito, perros en cobre.
    Los contrastes se miden en tests/base.test.ts.
    El rojo (--urgent) es exclusivo de urgencias y triaje crítico.
    ========================================================================= */
 :root {
-  --bg: #ffffff;
+  --bg: #f4f4f6;
   --surface: #ffffff;
-  --surface-alt: #eaf3fc;
-  --on-surface: #0a2148;
-  --on-surface-variant: #3d4f6e;
-  --outline: #53637f;
+  --surface-alt: #e9e9ed;
+  --on-surface: #17181b;
+  --on-surface-variant: #4b4c52;
+  --outline: #5c5d65;
 
-  --primary: #0a5bbd;
-  --primary-deep: #0a2148;
+  /* Botones y enlaces en tinta: el color lo ponen los animales. */
+  --primary: #17181b;
+  --primary-deep: #17181b;
+  --primary-hover: #3a3b41;
   --on-primary: #ffffff;
-  --on-deep: #f2f7ff;
-  --on-deep-variant: #b5c7e6;
+  --on-deep: #f4f4f6;
+  --on-deep-variant: #b9bac2;
 
-  /* Color de cada especie. Los tonos salen del fondo de sus fotos. */
-  --perro: #fbcb0a;
-  --perro-suave: #fff3c4;
-  --gato: #017bce;
-  --gato-noche: #2f60b2;
+  /* Los dos extremos del degradado, y sus pasos intermedios. */
+  --gato: #35363b;
+  --medio: #7b5f49;
+  --perro: #d9a36a;
+  --perro-suave: #f7eadc;
+  --naranja: #e8771a;
 
   --accent: #a3420b;
   --urgent: #c4161c;
@@ -34,8 +37,8 @@
   --triage-yellow: #7a5f00;
   --triage-green: #1d6b3a;
 
-  --border: #d5e0ee;
-  --border-strong: #7d8fae;
+  --border: #dadade;
+  --border-strong: #83848c;
 
   color-scheme: light;
 }
@@ -61,13 +64,15 @@
   --color-perro: var(--perro);
   --color-perro-suave: var(--perro-suave);
   --color-gato: var(--gato);
-  --color-gato-noche: var(--gato-noche);
+  --color-medio: var(--medio);
+  --color-naranja: var(--naranja);
+  --color-primary-hover: var(--primary-hover);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
 
-  --font-display: var(--font-schibsted), system-ui, sans-serif;
-  --font-sans: var(--font-schibsted), system-ui, sans-serif;
-  --font-mono: var(--font-schibsted), system-ui, sans-serif;
+  --font-display: var(--font-figtree), system-ui, sans-serif;
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-figtree), system-ui, sans-serif;
 
   /* Botones en píldora, campos 14 px, bloques 28 px. */
   --radius-sm: 8px;
@@ -91,7 +96,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: 600;
     letter-spacing: -0.03em;
     text-wrap: balance;
   }
@@ -135,20 +140,20 @@
     padding-block: clamp(4.5rem, 9vw, 8rem);
   }
   .titulo-xl {
-    font-size: clamp(2.5rem, 5.9vw, 5.25rem);
-    font-weight: 800;
-    line-height: 0.98;
+    font-size: clamp(2.4rem, 5vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1.02;
     letter-spacing: -0.04em;
   }
   .titulo-l {
-    font-size: clamp(2rem, 4.2vw, 3.6rem);
-    font-weight: 800;
-    line-height: 1.03;
+    font-size: clamp(1.95rem, 3.7vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.06;
     letter-spacing: -0.035em;
   }
   .titulo-m {
-    font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-    font-weight: 700;
+    font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+    font-weight: 600;
     line-height: 1.2;
     letter-spacing: -0.02em;
   }
@@ -161,7 +166,7 @@
     border-radius: 999px;
     border: 2px solid transparent;
     padding: 0.6rem 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
     text-align: center;
     transition:
       background-color 160ms ease,
@@ -176,7 +181,7 @@
     color: var(--on-primary);
   }
   .boton-primario:hover {
-    background: var(--primary-deep);
+    background: var(--primary-hover);
   }
   .boton-urgente {
     background: var(--urgent);
@@ -286,14 +291,129 @@
   }
 }
 
-/* Entrada de la portada: los dos retratos se asientan en su puerta. */
-@media (prefers-reduced-motion: no-preference) {
-  .acercar {
-    animation: acercar 900ms cubic-bezier(0.16, 1, 0.3, 1);
+/* ----------------------------------------------------------------------------
+   Portada: palabra gigante, perro y gato delante, piso de estudio.
+   --alto mide al perro; todo lo demás se calcula desde ahí.
+   ------------------------------------------------------------------------- */
+.estudio {
+  --alto: min(76vw, 21rem);
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(#e2e2e600 58%, #dedee2 78%, #ececef),
+    radial-gradient(62% 52% at 50% 36%, #ffffff, #f4f4f6 75%);
+}
+.palabra {
+  container-type: inline-size;
+  padding-top: 1.25rem;
+}
+.palabra span {
+  display: block;
+  margin-inline: -0.02em;
+  background: linear-gradient(95deg, #1d1e22 8%, #4a4a4f 38%, #a87b4f 68%, #d9a36a 95%);
+  background-clip: text;
+  color: transparent;
+  font-family: var(--font-saira), sans-serif;
+  font-size: 17.75cqi;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.015em;
+  text-align: center;
+  white-space: nowrap;
+}
+.escena {
+  position: relative;
+  height: var(--alto);
+  width: calc(var(--alto) * 1.36);
+  margin: -0.6rem auto 0;
+  translate: -5% 0;
+}
+.animal {
+  position: absolute;
+  bottom: 0;
+}
+.animal-perro {
+  left: 0;
+  height: 100%;
+  aspect-ratio: 1500 / 1304;
+}
+.animal-gato {
+  right: 0;
+  bottom: -2.5%;
+  height: 70%;
+  aspect-ratio: 900 / 1529;
+}
+.animal img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.animal .reflejo {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  opacity: 0.2;
+  filter: blur(3px);
+  transform: scaleY(-1);
+  mask-image: linear-gradient(transparent 64%, #000);
+}
+/* Sombra de contacto: oscura bajo las patas, se pierde hacia afuera. */
+.animal::before {
+  content: "";
+  position: absolute;
+  bottom: -1.5%;
+  height: 9%;
+  background: radial-gradient(closest-side, #1d1a1870, #1d1a1800);
+}
+.animal-perro::before {
+  left: 34%;
+  width: 66%;
+}
+.animal-gato::before {
+  left: 0;
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .estudio {
+    --h: clamp(35rem, 100dvh - 5rem, 52rem);
+    --alto: calc(var(--h) * 0.53);
+    height: var(--h);
+  }
+  .palabra {
+    padding-top: calc(var(--h) * 0.02);
+  }
+  .escena {
+    position: absolute;
+    bottom: 27%;
+    left: 63%;
+    margin: 0;
+    translate: -50% 0;
   }
 }
-@keyframes acercar {
+@media (min-width: 1280px) {
+  .escena {
+    left: 52%;
+  }
+}
+/* Una sola entrada: la palabra se abre y los animales se asientan delante. */
+@media (prefers-reduced-motion: no-preference) {
+  .palabra span {
+    animation: abrir 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animal {
+    animation: asentar 900ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .animal-gato {
+    animation-duration: 1100ms;
+  }
+}
+@keyframes abrir {
   from {
-    transform: scale(1.09);
+    transform: scale(1.05);
+  }
+}
+@keyframes asentar {
+  from {
+    transform: translateY(2.2rem);
   }
 }

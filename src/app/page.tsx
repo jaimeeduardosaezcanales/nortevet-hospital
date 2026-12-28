@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Phone } from "lucide-react";
 import { Foto } from "@/components/Foto";
 import { JsonLd } from "@/components/JsonLd";
+import { Animales } from "@/components/piezas/Animales";
 import { Carnet } from "@/components/piezas/Carnet";
 import { PanelLaboratorio } from "@/components/piezas/PanelLaboratorio";
 import { PlanoSalas } from "@/components/piezas/PlanoSalas";
@@ -23,14 +24,9 @@ const TITULO = `${SITE.name}, hospital veterinario 24/7 en ${SITE.ciudad}`;
 
 export const metadata: Metadata = { ...meta("/", TITULO, SITE.description), title: { absolute: TITULO } };
 
-const DESTACADOS = [
-  "consulta-general",
-  "consulta-felina",
-  "ecografia",
-  "esterilizacion-felina",
-  "limpieza-dental",
-  "perfil-bioquimico",
-].map(servicio);
+const DESTACADOS = ["consulta-general", "consulta-felina", "ecografia", "esterilizacion-felina", "limpieza-dental", "perfil-bioquimico"].map(
+  servicio
+);
 
 const COMPARACION = [
   ["Espera", "Todos en la misma sala", "Sala y entrada propias por especie"],
@@ -39,8 +35,14 @@ const COMPARACION = [
   ["Exámenes", "Se envían a otro laboratorio", "Se procesan aquí en unos 15 minutos"],
 ] as const;
 
-/** Fondo de las iniciales: alterna los colores del hospital. */
-const RETRATO = ["bg-perro", "bg-gato-noche text-on-primary", "bg-primary-deep text-perro", "bg-surface-alt text-primary"];
+const DATOS = [
+  ["24/7", "También en festivos"],
+  ["15 minutos", "Exámenes de sangre"],
+  ["Dos entradas", "Perros y gatos aparte"],
+] as const;
+
+/** Fondo de las iniciales: el degradado de la portada, en cuatro pasos. */
+const RETRATO = ["bg-primary-deep text-on-primary", "bg-gato text-on-primary", "bg-medio text-on-primary", "bg-perro"];
 
 export default function Inicio() {
   return (
@@ -58,48 +60,42 @@ export default function Inicio() {
         }}
       />
 
-      {/* Portada: dos puertas. Perros en amarillo, gatos en azul, como en el edificio. */}
-      <section>
-        <div className="shell pt-8 pb-9 lg:grid lg:grid-cols-[1fr_auto] lg:items-end lg:gap-12 lg:pt-10 lg:pb-10">
-          <div>
-            <h1 className="titulo-xl max-w-[19ch]">El hospital de tu perro y tu gato, abierto a toda hora</h1>
-            <p className="mt-5 max-w-xl text-lg text-on-surface-variant lg:text-xl">
-              Urgencias, medicina felina, cirugía y laboratorio propio en {SITE.ciudad}.
-            </p>
-          </div>
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-col">
-            <Link href="/urgencias" className="boton boton-urgente min-h-14 px-7 text-lg">
-              <Phone className="h-5 w-5" aria-hidden="true" /> Tengo una urgencia
-            </Link>
-            <Link href="/agendar" className="boton boton-primario min-h-14 px-7 text-lg">
-              Agendar hora
-            </Link>
+      {/* Portada: la palabra gigante es decorativa; el título de la página es el h1. */}
+      <section className="estudio">
+        <div className="shell">
+          <div className="palabra" aria-hidden="true">
+            <span>VETERINARIA</span>
           </div>
         </div>
-        <div className="grid grid-cols-2">
-          <Link href="/especialidades?especie=perro" className="group relative h-64 overflow-hidden bg-perro sm:h-[27rem] lg:h-[clamp(22rem,100dvh-26rem,40rem)]">
-            <span className="absolute inset-y-0 right-0 w-full mask-l-from-75% acercar transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:w-[70%]">
-              <Foto nombre="estudio-perro" alt="Perro blanco y negro sonriendo sobre un fondo amarillo" sizes="50vw" posicion="50% 22%" portada />
-            </span>
-            <Puerta titulo="Perros" texto="Consultas, vacunas y cirugía" clase="left-0 lg:left-[calc(max(1.25rem,(100vw-1320px)/2)-2rem)]" />
-          </Link>
-          <Link href="/especialidades?especie=gato" className="group relative h-64 overflow-hidden bg-gato sm:h-[27rem] lg:h-[clamp(22rem,100dvh-26rem,40rem)]">
-            <span className="absolute inset-y-0 left-0 w-full mask-r-from-80% acercar transition-transform duration-700 ease-out group-hover:scale-[1.03] lg:w-[76%]">
-              <Foto nombre="estudio-gato" alt="Gato atigrado mirando hacia arriba contra un fondo azul" sizes="50vw" posicion="50% 35%" portada />
-            </span>
-            <Puerta titulo="Gatos" texto="Más tiempo y sala sin perros" clase="right-0 lg:right-[calc(max(1.25rem,(100vw-1320px)/2)-2rem)]" />
-          </Link>
+        <Animales />
+        <div className="shell relative pt-12 pb-10 lg:absolute lg:inset-x-0 lg:bottom-0 lg:flex lg:items-end lg:justify-between lg:pt-0">
+          <div className="max-w-[27rem]">
+            <h1 className="text-[1.95rem] leading-[1.08] tracking-[-0.035em] sm:text-4xl">El hospital de tu perro y tu gato, abierto a toda hora</h1>
+            <p className="mt-3 text-on-surface-variant sm:text-lg">Urgencias, medicina felina, cirugía y laboratorio propio en {SITE.ciudad}.</p>
+            <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:gap-3">
+              <Link href="/urgencias" className="boton boton-urgente min-h-13 whitespace-nowrap">
+                <Phone className="h-5 w-5" aria-hidden="true" /> Tengo una urgencia
+              </Link>
+              <Link href="/agendar" className="boton boton-primario min-h-13 whitespace-nowrap">
+                Agendar hora
+              </Link>
+            </div>
+          </div>
+          <Datos clase="hidden xl:flex" />
         </div>
       </section>
+      <div className="shell pt-10 xl:hidden">
+        <Datos clase="flex justify-between" />
+      </div>
 
       <section className="shell seccion">
         <h2 className="titulo-l max-w-2xl">Todo se resuelve en el mismo lugar</h2>
         <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:grid-rows-2">
           <div className="flex min-h-72 flex-col justify-between rounded-lg bg-primary-deep p-7 text-on-deep sm:p-9 lg:col-span-5 lg:row-span-2">
-            <h3 className="font-display text-[clamp(6rem,13vw,12rem)] leading-[0.8] font-extrabold tracking-[-0.035em] text-perro">24/7</h3>
-            <p className="mt-10 max-w-[18ch] text-2xl leading-tight font-bold sm:text-3xl">Equipo de turno también en festivos</p>
+            <h3 className="font-display text-[clamp(6rem,13vw,12rem)] leading-[0.8] font-semibold tracking-[-0.05em] text-perro">24/7</h3>
+            <p className="mt-10 max-w-[18ch] text-2xl leading-tight font-medium sm:text-3xl">Equipo de turno también en festivos</p>
           </div>
-          <div className="grid overflow-hidden rounded-lg bg-surface-alt sm:grid-cols-2 lg:col-span-7">
+          <div className="grid overflow-hidden rounded-lg bg-surface sm:grid-cols-2 lg:col-span-7">
             <div className="p-7 sm:p-9">
               <h3 className="titulo-l">15 minutos</h3>
               <p className="mt-3 text-lg">Hemograma y bioquímica en laboratorio propio</p>
@@ -113,7 +109,12 @@ export default function Inicio() {
             <p className="mt-3 text-lg">Presupuesto antes de cada procedimiento</p>
           </div>
           <div className="relative flex min-h-64 items-end overflow-hidden rounded-lg bg-primary-deep text-on-deep lg:col-span-4">
-            <Foto nombre="pabellon" alt="Manos con guantes pasando una tijera quirúrgica" sizes="(min-width: 1024px) 440px, 100vw" />
+            <Foto
+              nombre="pabellon"
+              alt="Manos con guantes pasando una tijera quirúrgica"
+              sizes="(min-width: 1024px) 440px, 100vw"
+              className="grayscale"
+            />
             <div className="relative w-full bg-linear-to-t from-primary-deep via-primary-deep/85 to-transparent p-7 pt-24 sm:p-9 sm:pt-24">
               <h3 className="titulo-m">Pabellón propio</h3>
               <p className="mt-1 text-lg">Anestesia inhalatoria y monitoreo continuo</p>
@@ -123,8 +124,13 @@ export default function Inicio() {
       </section>
 
       <section className="shell grid gap-10 pb-[clamp(4.5rem,9vw,8rem)] lg:grid-cols-12 lg:gap-16">
-        <div className="relative hidden overflow-hidden rounded-lg bg-perro lg:col-span-4 lg:block">
-          <Foto nombre="estudio-gato-ocre" alt="Gato naranja sentado sobre un fondo amarillo" sizes="420px" posicion="22% 50%" />
+        <div className="relative hidden overflow-hidden rounded-lg lg:col-span-4 lg:block">
+          <Foto
+            nombre="perro-caricia"
+            alt="Golden retriever recibiendo una caricia"
+            sizes="(min-width: 1024px) 760px, 1px"
+            posicion="54% 50%"
+          />
         </div>
         <div className="lg:col-span-8">
           <h2 className="titulo-l">Los valores, antes de venir</h2>
@@ -136,11 +142,11 @@ export default function Inicio() {
               <li key={s.id} className="border-t border-border">
                 <Link
                   href={`/agendar?servicio=${s.id}`}
-                  className="group -mx-4 grid grid-cols-[1fr_auto] items-center gap-x-6 rounded-md px-4 py-4 transition-colors hover:bg-perro sm:grid-cols-[1fr_auto_2.75rem]"
+                  className="group -mx-4 grid grid-cols-[1fr_auto] items-center gap-x-6 rounded-md px-4 py-4 transition-colors hover:bg-surface sm:grid-cols-[1fr_auto_2.75rem]"
                 >
                   <span>
                     <span className="titulo-m block">{s.nombre}</span>
-                    <span className="block text-on-surface-variant group-hover:text-on-surface">
+                    <span className="block text-on-surface-variant">
                       {s.resumen} {duracion(s.duracionMin)}.
                     </span>
                   </span>
@@ -148,7 +154,10 @@ export default function Inicio() {
                     <span className="sr-only">Desde </span>
                     {formatoClp(s.desde)}
                   </span>
-                  <span aria-hidden="true" className="hidden h-11 w-11 items-center justify-center rounded-full bg-surface-alt transition-colors group-hover:bg-on-surface group-hover:text-on-primary sm:flex">
+                  <span
+                    aria-hidden="true"
+                    className="hidden h-11 w-11 items-center justify-center rounded-full bg-surface transition-colors group-hover:bg-on-surface group-hover:text-on-primary sm:flex"
+                  >
                     <ArrowRight className="h-5 w-5" />
                   </span>
                   <span className="sr-only">Agendar</span>
@@ -156,30 +165,33 @@ export default function Inicio() {
               </li>
             ))}
           </ul>
-          <Link href="/especialidades" className="boton boton-linea mt-6">
-            Ver todas las atenciones
-          </Link>
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-gato-noche text-on-primary">
-        <div className="absolute inset-y-0 right-0 hidden w-[58%] mask-l-from-55% lg:block">
-          <Foto nombre="estudio-gato-cielo" alt="" sizes="58vw" posicion="50% 100%" className="brightness-[.84]" />
-        </div>
-        <div className="shell relative pt-[clamp(4.5rem,9vw,8rem)] lg:flex lg:min-h-[44rem] lg:items-center lg:py-20">
-          <div className="max-w-2xl">
-            <h2 className="titulo-xl">Un gato asustado no se puede examinar bien</h2>
-            <p className="mt-6 max-w-xl text-xl">
-              Nuestro protocolo Cat-Friendly parte por no apurarlo: entrada propia, luz baja, feromonas y un examen que puede
-              empezar dentro del transportador.
-            </p>
-            <Link href="/agendar?servicio=consulta-felina&especie=gato" className="boton mt-8 min-h-14 bg-perro px-7 text-lg text-on-surface hover:bg-surface">
-              Agendar consulta felina
+          <div className="mt-6 grid grid-cols-2 gap-3 sm:flex">
+            <Link href="/especialidades?especie=perro" className="boton boton-linea px-3 sm:px-6">
+              Todo para perros
+            </Link>
+            <Link href="/especialidades?especie=gato" className="boton boton-linea px-3 sm:px-6">
+              Todo para gatos
             </Link>
           </div>
         </div>
-        <div className="relative mt-4 h-96 mask-t-from-70% lg:hidden">
-          <Foto nombre="estudio-gato-cielo" alt="" sizes="100vw" posicion="50% 100%" className="brightness-[.84]" />
+      </section>
+
+      <section className="relative overflow-hidden bg-surface">
+        <div className="relative h-80 sm:h-[28rem] lg:absolute lg:inset-0 lg:h-auto">
+          <Foto nombre="gato-perfil" alt="Perfil de un gato atigrado, muy de cerca" sizes="100vw" posicion="100% 40%" />
+          <span aria-hidden="true" className="absolute inset-0 hidden bg-linear-to-r from-bg from-25% to-transparent to-62% lg:block" />
+        </div>
+        <div className="shell relative py-14 lg:flex lg:min-h-[42rem] lg:items-center">
+          <div className="max-w-xl">
+            <h2 className="titulo-l">Un gato asustado no se puede examinar bien</h2>
+            <p className="mt-5 max-w-lg text-lg text-on-surface-variant">
+              Nuestro protocolo Cat-Friendly parte por no apurarlo: entrada propia, luz baja, feromonas y un examen que puede empezar dentro del
+              transportador.
+            </p>
+            <Link href="/agendar?servicio=consulta-felina&especie=gato" className="boton boton-primario mt-7">
+              Agendar consulta felina
+            </Link>
+          </div>
         </div>
       </section>
 
@@ -196,7 +208,7 @@ export default function Inicio() {
                 <th scope="col" className="pr-4 pb-3 font-semibold text-on-surface-variant">
                   Atención básica
                 </th>
-                <th scope="col" className="titulo-m rounded-t-md bg-surface-alt px-5 pt-4 pb-3">
+                <th scope="col" className="titulo-m rounded-t-md bg-surface px-5 pt-4 pb-3">
                   NorteVet
                 </th>
               </tr>
@@ -208,7 +220,7 @@ export default function Inicio() {
                     <span className="block font-bold text-on-surface">{que}</span>
                     {basica}
                   </td>
-                  <td className="border-t border-surface bg-surface-alt px-5 py-4 font-semibold">{aqui}</td>
+                  <td className="border-t border-border bg-surface px-5 py-4 font-semibold">{aqui}</td>
                 </tr>
               ))}
             </tbody>
@@ -224,31 +236,35 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="bg-perro">
+      <section>
         <div className="shell seccion">
           <h2 className="titulo-l max-w-2xl">Un año de controles sin sorpresas</h2>
-          <p className="mt-4 mb-10 max-w-xl text-lg">Elige especie y etapa. Comparamos el plan con lo que pagarías por separado.</p>
+          <p className="mt-4 mb-10 max-w-xl text-lg text-on-surface-variant">
+            Elige especie y etapa. Comparamos el plan con lo que pagarías por separado.
+          </p>
           <SelectorPlan />
         </div>
       </section>
 
-      <section className="shell seccion">
-        <h2 className="titulo-l max-w-2xl">Su historia clínica, en tu teléfono</h2>
-        <p className="mt-4 max-w-xl text-lg text-on-surface-variant">
-          Vacunas, recetas y exámenes en un solo carnet, con aviso antes de cada refuerzo.
-        </p>
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <Carnet />
-          <div>
-            <PanelLaboratorio paciente={PACIENTES.perro} />
-            <Link href="/carnet-digital" className="boton boton-linea mt-7">
-              Probar el carnet completo
-            </Link>
+      <section className="bg-surface">
+        <div className="shell seccion">
+          <h2 className="titulo-l max-w-2xl">Su historia clínica, en tu teléfono</h2>
+          <p className="mt-4 max-w-xl text-lg text-on-surface-variant">
+            Vacunas, recetas y exámenes en un solo carnet, con aviso antes de cada refuerzo.
+          </p>
+          <div className="mt-10 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+            <Carnet />
+            <div>
+              <PanelLaboratorio paciente={PACIENTES.perro} />
+              <Link href="/carnet-digital" className="boton boton-linea mt-7">
+                Probar el carnet completo
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="shell pb-[clamp(4.5rem,9vw,8rem)]">
+      <section className="shell seccion">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <h2 className="titulo-l max-w-xl">Quién va a atender a tu mascota</h2>
           <Link href="/equipo" className="boton boton-linea">
@@ -260,12 +276,12 @@ export default function Inicio() {
             <li key={p.id}>
               <span
                 aria-hidden="true"
-                className={`flex aspect-[5/4] items-end rounded-lg p-4 font-display text-7xl sm:p-6 sm:text-8xl leading-[0.75] font-extrabold tracking-[-0.06em] lg:aspect-[4/5] ${RETRATO[i]}`}
+                className={`flex aspect-[5/4] items-end rounded-lg p-4 font-display text-7xl sm:p-6 sm:text-8xl leading-[0.75] font-semibold tracking-[-0.06em] lg:aspect-[4/5] ${RETRATO[i]}`}
               >
                 {p.iniciales}
               </span>
               <span className="titulo-m mt-5 block">{p.nombre}</span>
-              <span className="block font-semibold text-primary">{p.area}</span>
+              <span className="block font-medium">{p.area}</span>
               <span className="mt-2 block text-on-surface-variant">{p.enfoque}</span>
             </li>
           ))}
@@ -279,7 +295,9 @@ export default function Inicio() {
           <div className="mt-10 grid gap-x-12 gap-y-10 lg:grid-cols-[1.35fr_1fr]">
             {EXPERIENCIAS.map((e, i) => (
               <figure key={e.quien} className={i === 0 ? "lg:row-span-2" : ""}>
-                <blockquote className={`font-display font-bold text-balance ${i === 0 ? "text-3xl leading-[1.12] tracking-[-0.03em] lg:text-5xl" : "text-xl leading-snug tracking-tight"}`}>
+                <blockquote
+                  className={`font-display font-medium text-balance ${i === 0 ? "text-3xl leading-[1.12] tracking-[-0.03em] lg:text-5xl" : "text-xl leading-snug tracking-tight"}`}
+                >
                   {e.texto}
                 </blockquote>
                 <figcaption className="mt-4 text-on-surface-variant">
@@ -296,15 +314,20 @@ export default function Inicio() {
         <Preguntas />
       </section>
 
-      <section className="grid bg-perro lg:grid-cols-[1fr_2fr]">
-        <div className="relative aspect-[7/10] overflow-hidden">
-          <Foto nombre="estudio-perro-sentado" alt="Perro blanco y negro sentado, con la cabeza ladeada" sizes="(min-width: 1024px) 34vw, 100vw" posicion="50% 100%" />
+      <section className="grid bg-surface lg:grid-cols-[1.25fr_1fr]">
+        <div className="relative aspect-[4/3] overflow-hidden lg:aspect-auto lg:min-h-[38rem]">
+          <Foto
+            nombre="perro-gato-casa"
+            alt="Gato echado en el piso junto a un perro sentado"
+            sizes="(min-width: 1024px) 56vw, 100vw"
+            posicion="70% 50%"
+          />
         </div>
-        <div className="mx-auto w-full max-w-xl px-5 py-14 lg:mx-0 lg:ml-24 lg:self-center lg:px-0">
+        <div className="mx-auto w-full max-w-xl px-5 py-14 lg:mx-0 lg:w-auto lg:max-w-none lg:self-center lg:pr-[max(1.25rem,calc((100vw-1320px)/2))] lg:pl-20">
           <h2 className="titulo-l">Te esperamos en {SITE.sector}</h2>
           <dl className="mt-7">
             {HORARIOS.map((h) => (
-              <div key={h.dias} className="flex justify-between gap-6 border-t border-on-surface/25 py-4 text-lg">
+              <div key={h.dias} className="flex justify-between gap-6 border-t border-border py-4 text-lg">
                 <dt>
                   <span className="font-bold">{h.dias}</span>
                   <span className="block text-base">{h.detalle}</span>
@@ -327,18 +350,15 @@ export default function Inicio() {
   );
 }
 
-function Puerta({ titulo, texto, clase }: { titulo: string; texto: string; clase: string }) {
+function Datos({ clase }: { clase: string }) {
   return (
-    <span className={`absolute bottom-0 max-w-full p-3 sm:p-6 lg:p-8 ${clase}`}>
-      <span className="flex items-center gap-3 rounded-full bg-surface py-2 pr-2 pl-5 text-on-surface sm:gap-5 sm:pl-7">
-        <span>
-          <span className="block font-display text-xl leading-tight font-extrabold tracking-tight sm:text-2xl">{titulo}</span>
-          <span className="hidden text-on-surface-variant sm:block">{texto}</span>
-        </span>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-on-surface text-on-primary sm:h-12 sm:w-12">
-          <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-        </span>
-      </span>
-    </span>
+    <ul className={clase}>
+      {DATOS.map(([dato, detalle]) => (
+        <li key={dato} className="border-l border-border-strong/50 px-3 first:border-0 first:pl-0 last:pr-0 sm:px-7">
+          <span className="block text-lg leading-tight font-semibold tracking-tight sm:text-2xl">{dato}</span>
+          <span className="mt-1 block text-sm leading-snug text-on-surface-variant sm:text-base">{detalle}</span>
+        </li>
+      ))}
+    </ul>
   );
 }

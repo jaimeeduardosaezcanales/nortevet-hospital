@@ -18,14 +18,11 @@ Se generan con `node scripts/fotos.mjs`.
 | `laboratorio.webp` | [@indraprojects](https://unsplash.com/@indraprojects) | [ver](https://unsplash.com/photos/L1ip8dEWuzE) |
 | `pabellon.webp` | [@xbmpro](https://unsplash.com/@xbmpro) | [ver](https://unsplash.com/photos/RCh2qSZn1xc) |
 
-## Fotos de estudio
+## Recortes de la portada
 
-La portada las carga desde `images.unsplash.com`; no están en el repo. Antes de publicar, descargarlas a `public/images`.
+Se generan con `node scripts/recortes.mjs`, que descarga la foto y le quita el fondo.
 
-| Nombre en `Foto` | Autor | Página |
+| Archivo | Autor | Página |
 |---|---|---|
-| `estudio-perro` | [@escape_your_mind](https://unsplash.com/@escape_your_mind) | [ver](https://unsplash.com/photos/KuDi137PY4I) |
-| `estudio-perro-sentado` | [@escape_your_mind](https://unsplash.com/@escape_your_mind) | [ver](https://unsplash.com/photos/P3d1tMU4Hds) |
-| `estudio-gato` | [@cedric_photography](https://unsplash.com/@cedric_photography) | [ver](https://unsplash.com/photos/IuJc2qh2TcA) |
-| `estudio-gato-cielo` | [@tyaglovsky](https://unsplash.com/@tyaglovsky) | [ver](https://unsplash.com/photos/4iYhXnz33O8) |
-| `estudio-gato-ocre` | [@kabofoods](https://unsplash.com/@kabofoods) | [ver](https://unsplash.com/photos/ng9yenZfeuI) |
+| `recorte-perro.webp` | [@faberleonardo](https://unsplash.com/@faberleonardo) | [ver](https://unsplash.com/photos/OggEaiQdyFM) |
+| `recorte-gato.webp` | [@ddmcl_](https://unsplash.com/@ddmcl_) | [ver](https://unsplash.com/photos/OQv-1fSpA9M) |
