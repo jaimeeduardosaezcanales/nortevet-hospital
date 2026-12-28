@@ -60,7 +60,7 @@ export function SelectorPlan({ completo = false }: { completo?: boolean }) {
           {plan.detalle.map((d) => (
             <li key={d.servicioId} className="flex items-baseline justify-between gap-4 border-t border-border py-3">
               <span>
-                {d.nombre} <span className="font-mono text-sm text-outline">× {d.cantidad}</span>
+                {d.nombre} <span className="text-outline tabular-nums">× {d.cantidad}</span>
               </span>
               <span className="shrink-0 tabular-nums text-on-surface-variant">{formatoClp(d.subtotal)}</span>
             </li>

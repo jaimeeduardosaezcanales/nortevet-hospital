@@ -61,10 +61,22 @@ export function Semaforo({ inicial = "perro" }: { inicial?: Especie }) {
             </div>
           </fieldset>
         ))}
+        {nivel && (
+          <a
+            href="#resultado-triaje"
+            className={`sticky bottom-22 z-10 flex min-h-14 items-center justify-between gap-4 rounded-md border-2 bg-surface px-4 font-semibold lg:hidden ${TONO[nivel.id].borde} ${TONO[nivel.id].texto}`}
+          >
+            <span>
+              {nivel.nombre}: {nivel.plazo.toLowerCase()}
+            </span>
+            <span className="underline underline-offset-4">Qué hacer</span>
+          </a>
+        )}
       </div>
 
       <div className="lg:col-span-5">
         <div
+          id="resultado-triaje"
           role="status"
           className={`rounded-lg border-2 p-6 sm:p-8 lg:sticky lg:top-36 ${
             nivel ? `${TONO[nivel.id].borde} ${nivel.id === "rojo" ? "bg-urgent-surface" : "bg-surface"}` : "border-border bg-surface"

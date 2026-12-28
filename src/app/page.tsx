@@ -71,7 +71,7 @@ export default function Inicio() {
             <p className="mt-6 max-w-[22rem] text-lg text-on-surface-variant">
               Urgencias, medicina felina, cirugía y laboratorio propio en {SITE.ciudad}.
             </p>
-            <div className="mt-8 flex flex-col lg:max-w-[22rem] gap-3">
+            <div className="mt-8 flex flex-col gap-3 lg:max-w-[22rem]">
               <Link href="/urgencias" className="boton boton-urgente min-h-14">
                 <Phone className="h-5 w-5" aria-hidden="true" /> Tengo una urgencia ahora
               </Link>
@@ -106,7 +106,7 @@ export default function Inicio() {
       <section className="shell seccion">
         <h2 className="titulo-l max-w-xl">¿A quién traes hoy?</h2>
         <div className="mt-10 grid gap-5 lg:grid-cols-12">
-          <Puerta href="/especialidades?especie=perro" foto="perro-caricia" alt="Perro dorado recibiendo una caricia" titulo="Mi perro" texto="Consultas, vacunas, imágenes y cirugía." clase="lg:col-span-7" />
+          <Puerta href="/especialidades?especie=perro" foto="perro-caricia" alt="Perro dorado recibiendo una caricia" titulo="Mi perro" texto="Consultas, vacunas, imágenes y cirugía." posicion="50% 12%" clase="lg:col-span-7" />
           <Puerta href="/especialidades?especie=gato" foto="gato-sillon" alt="Gato atigrado echado en un sillón" titulo="Mi gato" texto="Consulta más larga y sala sin perros." clase="lg:col-span-5" />
           <Link href="/urgencias" className="group flex items-center justify-between gap-6 rounded-lg border-2 border-urgent bg-urgent-surface p-6 sm:p-8 lg:col-span-5">
             <span>
@@ -163,9 +163,10 @@ export default function Inicio() {
         </div>
       </section>
 
-      <section className="relative overflow-hidden bg-[#dcdadb]">
+      <section className="relative overflow-hidden bg-surface-alt">
         <div className="relative aspect-[3/2] lg:absolute lg:inset-0 lg:aspect-auto">
           <Foto nombre="gato-perfil" alt="Perfil de un gato mirando hacia un costado" sizes="100vw" posicion="100% 30%" />
+          <div className="absolute inset-0 hidden bg-linear-to-r from-bg/85 via-bg/50 via-40% to-transparent to-60% lg:block" />
         </div>
         <div className="shell relative py-10 lg:flex lg:min-h-[36rem] lg:items-center lg:py-20">
           <div className="max-w-md">
@@ -325,11 +326,11 @@ export default function Inicio() {
   );
 }
 
-function Puerta({ href, foto, alt, titulo, texto, clase }: { href: string; foto: string; alt: string; titulo: string; texto: string; clase: string }) {
+function Puerta({ href, foto, alt, titulo, texto, clase, posicion }: { posicion?: string; href: string; foto: string; alt: string; titulo: string; texto: string; clase: string }) {
   return (
     <Link href={href} className={`group overflow-hidden rounded-lg border border-border bg-surface ${clase}`}>
       <span className="relative block h-64 overflow-hidden sm:h-80">
-        <Foto nombre={foto} alt={alt} sizes="(min-width: 1024px) 720px, 100vw" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+        <Foto nombre={foto} alt={alt} sizes="(min-width: 1024px) 720px, 100vw" posicion={posicion} className="transition-transform duration-500 group-hover:scale-[1.03]" />
       </span>
       <span className="flex items-center justify-between gap-6 p-6">
         <span>

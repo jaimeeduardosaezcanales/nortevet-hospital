@@ -1,58 +1,50 @@
-/** Plano esquemático: dos recorridos que nunca se cruzan. */
+const SALAS: { nombre: string; detalle: string; tipo: "especie" | "comun" | "urgencia" }[] = [
+  { nombre: "Hospital gatos", detalle: "Sin ladridos", tipo: "especie" },
+  { nombre: "Pabellón", detalle: "Anestesia inhalatoria", tipo: "comun" },
+  { nombre: "Hospital perros", detalle: "Salida a patio", tipo: "especie" },
+  { nombre: "Box felino", detalle: "Luz baja y mantas", tipo: "especie" },
+  { nombre: "Laboratorio e imágenes", detalle: "Resultados aquí", tipo: "comun" },
+  { nombre: "Box canino", detalle: "Mesa regulable", tipo: "especie" },
+  { nombre: "Espera gatos", detalle: "Repisas altas", tipo: "especie" },
+  { nombre: "Urgencias 24/7", detalle: "Acceso directo, oxígeno", tipo: "urgencia" },
+  { nombre: "Espera perros", detalle: "Bancas separadas", tipo: "especie" },
+];
+
+const TONO = {
+  especie: "border-primary bg-surface",
+  comun: "border-primary bg-surface-alt",
+  urgencia: "z-10 border-urgent bg-urgent-surface",
+};
+
+/** Plano esquemático: dos recorridos que nunca se cruzan. En HTML, para que se lea en celular. */
 export function PlanoSalas() {
-  const sala = "fill-surface stroke-primary";
-  const t = "fill-on-surface text-[15px] font-semibold";
-  const d = "fill-on-surface-variant text-[13px]";
   return (
     <figure>
-      <svg viewBox="0 0 640 430" role="img" aria-labelledby="plano-t plano-d" className="h-auto w-full">
-        <title id="plano-t">Plano de circulación separada</title>
-        <desc id="plano-d">
-          Los gatos entran por la izquierda a su sala, box y hospitalización. Los perros, por la derecha. Urgencias tiene acceso propio al centro.
-        </desc>
-        <g strokeWidth="2">
-          <rect x="20" y="20" width="185" height="110" className={sala} />
-          <rect x="20" y="130" width="185" height="110" className={sala} />
-          <rect x="20" y="240" width="185" height="110" className={sala} />
-          <rect x="435" y="20" width="185" height="110" className={sala} />
-          <rect x="435" y="130" width="185" height="110" className={sala} />
-          <rect x="435" y="240" width="185" height="110" className={sala} />
-          <rect x="205" y="20" width="230" height="110" className="fill-surface-alt stroke-primary" />
-          <rect x="205" y="130" width="230" height="110" className="fill-surface-alt stroke-primary" />
-          <rect x="205" y="240" width="230" height="110" className="fill-urgent-surface stroke-urgent" />
-        </g>
-        <g textAnchor="middle">
-          <text x="112" y="70" className={t}>Hospital gatos</text>
-          <text x="112" y="91" className={d}>Sin ladridos</text>
-          <text x="112" y="180" className={t}>Box felino</text>
-          <text x="112" y="201" className={d}>Luz baja y mantas</text>
-          <text x="112" y="290" className={t}>Espera gatos</text>
-          <text x="112" y="311" className={d}>Repisas altas</text>
-          <text x="527" y="70" className={t}>Hospital perros</text>
-          <text x="527" y="91" className={d}>Salida a patio</text>
-          <text x="527" y="180" className={t}>Box canino</text>
-          <text x="527" y="201" className={d}>Mesa regulable</text>
-          <text x="527" y="290" className={t}>Espera perros</text>
-          <text x="527" y="311" className={d}>Espacio entre bancas</text>
-          <text x="320" y="70" className={t}>Pabellón</text>
-          <text x="320" y="91" className={d}>Anestesia inhalatoria</text>
-          <text x="320" y="180" className={t}>Laboratorio e imágenes</text>
-          <text x="320" y="201" className={d}>Resultados aquí mismo</text>
-          <text x="320" y="290" className="fill-urgent text-[15px] font-semibold">Urgencias 24/7</text>
-          <text x="320" y="311" className={d}>Acceso directo y oxígeno</text>
-        </g>
-        <g fill="none" strokeWidth="3" strokeLinecap="round">
-          <path d="M112 395V356m-7 8 7-8 7 8" className="stroke-primary" />
-          <path d="M527 395V356m-7 8 7-8 7 8" className="stroke-primary" />
-          <path d="M320 395V356m-7 8 7-8 7 8" className="stroke-urgent" />
-        </g>
-        <g textAnchor="middle" className="text-[14px] font-semibold">
-          <text x="112" y="418" className="fill-primary">Entrada gatos</text>
-          <text x="320" y="418" className="fill-urgent">Entrada urgencias</text>
-          <text x="527" y="418" className="fill-primary">Entrada perros</text>
-        </g>
-      </svg>
-      <figcaption className="mt-3 text-sm text-outline">Plano esquemático, sin escala.</figcaption>
+      <ul className="grid grid-cols-3">
+        {SALAS.map((s) => (
+          <li key={s.nombre} className={`relative -mt-0.5 -ml-0.5 flex min-h-28 flex-col justify-center border-2 p-2 text-center sm:min-h-34 ${TONO[s.tipo]}`}>
+            <span className={`text-sm leading-tight font-semibold sm:text-base ${s.tipo === "urgencia" ? "text-urgent" : ""}`}>{s.nombre}</span>
+            <span className="mt-1 text-xs leading-tight text-on-surface-variant sm:text-sm">{s.detalle}</span>
+          </li>
+        ))}
+      </ul>
+      <div aria-hidden="true" className="grid grid-cols-3 pt-3 text-center text-sm font-semibold text-primary">
+        <Entrada texto="Entrada gatos" />
+        <Entrada texto="Entrada urgencias" clase="text-urgent" />
+        <Entrada texto="Entrada perros" />
+      </div>
+      <figcaption className="mt-4 text-sm text-outline">Plano esquemático, sin escala. Tres accesos independientes.</figcaption>
     </figure>
+  );
+}
+
+function Entrada({ texto, clase = "" }: { texto: string; clase?: string }) {
+  return (
+    <span className={`flex flex-col items-center gap-1 px-1 leading-tight ${clase}`}>
+      <svg viewBox="0 0 14 40" className="h-9 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M7 38V3M1.5 9 7 3l5.5 6" />
+      </svg>
+      {texto}
+    </span>
   );
 }
