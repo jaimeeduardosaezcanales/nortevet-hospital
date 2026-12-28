@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { CalendarPlus, Printer } from "lucide-react";
 import { WhatsAppIcon } from "@/components/WhatsAppIcon";
+import { Nota } from "@/components/piezas/Nota";
 import { EQUIPO } from "@/data/equipo";
 import { servicioPorId } from "@/data/servicios";
 import { ABONO_CLP, SITE } from "@/data/sitio";
@@ -72,17 +73,27 @@ export function Comprobante({ codigo, abono }: { codigo: string; abono: EstadoAb
         <div className="lg:col-span-7">
           <h1 className="titulo-l">Listo, esperamos a {c.mascota}</h1>
           {c.modo === "demo" && (
-            <p className="mt-5 border-l-4 border-accent pl-4">
+            <Nota clase="mt-6">
               <strong>Es una demostración.</strong> La reserva no se guardó ni se envió a nadie, y nadie te esperará ese día.
-            </p>
+            </Nota>
           )}
-          <dl className="mt-8 border-b border-border-strong">
-            <Fila que="Código" valor={<span className="font-mono text-2xl font-semibold">{c.codigo}</span>} />
-            <Fila que="Cuándo" valor={<span className="inline-block first-letter:uppercase">{cuando}</span>} />
-            <Fila que="Atención" valor={`${servicio.nombre}, desde ${formatoClp(servicio.desde)}`} />
-            <Fila que="Profesional" valor={profesional} />
-            <Fila que="Lugar" valor={`${SITE.name}, ${SITE.sector}`} />
-            {abono !== "ninguno" && <Fila que="Abono" valor={ABONO[abono]} />}
+          <dl className="mt-6 overflow-hidden rounded-lg bg-surface">
+            <div className="grid gap-6 bg-primary-deep p-6 text-on-deep sm:grid-cols-[auto_1fr] sm:gap-12 sm:p-9">
+              <div>
+                <dt className="text-on-deep-variant">Código</dt>
+                <dd className="titulo-l whitespace-nowrap text-perro">{c.codigo}</dd>
+              </div>
+              <div>
+                <dt className="text-on-deep-variant">Cuándo</dt>
+                <dd className="titulo-m mt-1 first-letter:uppercase">{cuando}</dd>
+              </div>
+            </div>
+            <div className="divide-y divide-border px-6 py-3 sm:px-9 sm:py-5">
+              <Fila que="Atención" valor={`${servicio.nombre}, desde ${formatoClp(servicio.desde)}`} />
+              <Fila que="Profesional" valor={profesional} />
+              <Fila que="Lugar" valor={`${SITE.name}, ${SITE.sector}`} />
+              {abono !== "ninguno" && <Fila que="Abono" valor={ABONO[abono]} />}
+            </div>
           </dl>
         </div>
         <div className="lg:col-span-5">
@@ -115,7 +126,7 @@ export function Comprobante({ codigo, abono }: { codigo: string; abono: EstadoAb
 
 function Fila({ que, valor }: { que: string; valor: React.ReactNode }) {
   return (
-    <div className="grid gap-x-6 border-t border-border py-4 sm:grid-cols-[8rem_1fr]">
+    <div className="grid gap-x-6 py-4 sm:grid-cols-[8rem_1fr]">
       <dt className="text-outline">{que}</dt>
       <dd className="text-lg">{valor}</dd>
     </div>

@@ -29,6 +29,8 @@ Hospital veterinario **conceptual** en Valdivia. Es una muestra comercial de Stu
 - Figtree en 600 para títulos y 400 para texto; Saira Semi Condensed solo en la palabra de la portada. Sin `tabular-nums`: separa los puntos de los precios.
 - Radios: botones en píldora, campos 14 px, bloques 28 px. Sin barras de color al costado de las cajas. La única sombra es la del piso de la portada.
 - Los recortes `recorte-*.webp` se generan con `node scripts/recortes.mjs`; no editarlos a mano. Fotos de ambiente en tonos neutros; la del pabellón va en gris.
+- Interiores: abren con `Tarima` (el estudio en chico) o con su propia pieza grande: el teléfono en `/urgencias`, el muro del equipo, el carnet. Los avisos usan `Nota`.
+- `public/og.jpg` es una captura de la portada a 1200×630; rehacerla si la portada cambia.
 - El rojo (`urgent`) es solo para urgencias y triaje crítico. Los errores de formulario usan `accent`.
 - Fotos en `public/images`, con autor y licencia en `docs/fotos.md`.
 

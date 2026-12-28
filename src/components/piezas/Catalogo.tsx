@@ -34,94 +34,100 @@ export function Catalogo({ inicial = "todas" }: { inicial?: Especie | "todas" })
     setCategoria("todas");
   }
 
+  const grupos = CATEGORIAS.map((c) => ({ ...c, servicios: visibles.filter((s) => s.categoria === c.id) })).filter((g) => g.servicios.length);
+
   return (
-    <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-      <div className="lg:col-span-4">
-        <div className="space-y-6 lg:sticky lg:top-36">
-          <div>
-            <label htmlFor="buscar" className="mb-1.5 block font-semibold">
-              Buscar atención
-            </label>
-            <div className="relative">
-              <Search className="absolute top-3.5 left-3.5 h-5 w-5 text-outline" aria-hidden="true" />
-              <input
-                id="buscar"
-                type="search"
-                value={texto}
-                onChange={(e) => setTexto(e.target.value)}
-                placeholder="Vacuna, ecografía, dientes"
-                className="campo pl-11"
-              />
-            </div>
+    <div>
+      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-[1fr_16rem]">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <label htmlFor="buscar" className="mb-1.5 block font-semibold">
+            Buscar atención
+          </label>
+          <div className="relative">
+            <Search className="absolute top-3.5 left-3.5 h-5 w-5 text-outline" aria-hidden="true" />
+            <input
+              id="buscar"
+              type="search"
+              value={texto}
+              onChange={(e) => setTexto(e.target.value)}
+              placeholder="Vacuna, ecografía, dientes"
+              className="campo pl-11"
+            />
           </div>
-          <div>
-            <label htmlFor="filtro-especie" className="mb-1.5 block font-semibold">
-              Especie
-            </label>
-            <select id="filtro-especie" value={especie} onChange={(e) => setEspecie(e.target.value as Especie | "todas")} className="campo">
-              <option value="todas">Perros y gatos</option>
-              {ESPECIES.map((e) => (
-                <option key={e.id} value={e.id}>
-                  {e.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          {/* En celular, un desplegable; en escritorio, la lista completa a la vista. */}
-          <div className="lg:hidden">
-            <label htmlFor="filtro-categoria" className="mb-1.5 block font-semibold">
-              Especialidad
-            </label>
-            <select id="filtro-categoria" value={categoria} onChange={(e) => setCategoria(e.target.value as CategoriaId | "todas")} className="campo">
-              <option value="todas">Todas</option>
-              {CATEGORIAS.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <ul aria-label="Especialidad" className="hidden border-t border-border lg:block">
-            {[{ id: "todas" as const, label: "Todas" }, ...CATEGORIAS].map((c) => {
-              const cuantos = c.id === "todas" ? coinciden.length : coinciden.filter((s) => s.categoria === c.id).length;
-              return (
-                <li key={c.id} className="border-b border-border">
-                  <button
-                    type="button"
-                    aria-pressed={categoria === c.id}
-                    onClick={() => setCategoria(c.id)}
-                    className="flex min-h-11 w-full items-center justify-between gap-4 text-left hover:text-primary aria-pressed:font-semibold aria-pressed:text-primary"
-                  >
-                    {c.label}
-                    <span className="text-sm text-outline">{cuantos}</span>
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+        </div>
+        <div>
+          <label htmlFor="filtro-especie" className="mb-1.5 block font-semibold">
+            Especie
+          </label>
+          <select id="filtro-especie" value={especie} onChange={(e) => setEspecie(e.target.value as Especie | "todas")} className="campo">
+            <option value="todas">Perros y gatos</option>
+            {ESPECIES.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        {/* En celular, un desplegable; en escritorio, todas las especialidades a la vista. */}
+        <div className="lg:hidden">
+          <label htmlFor="filtro-categoria" className="mb-1.5 block font-semibold">
+            Especialidad
+          </label>
+          <select id="filtro-categoria" value={categoria} onChange={(e) => setCategoria(e.target.value as CategoriaId | "todas")} className="campo">
+            <option value="todas">Todas</option>
+            {CATEGORIAS.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.label}
+              </option>
+            ))}
+          </select>
         </div>
       </div>
+      <ul aria-label="Especialidad" className="mt-5 hidden flex-wrap gap-1.5 lg:flex">
+        {[{ id: "todas" as const, label: "Todas" }, ...CATEGORIAS].map((c) => (
+          <li key={c.id}>
+            <button
+              type="button"
+              aria-pressed={categoria === c.id}
+              onClick={() => setCategoria(c.id)}
+              className="min-h-11 rounded-full bg-surface px-3.5 text-[0.95rem] font-medium transition-colors hover:bg-surface-alt aria-pressed:bg-primary aria-pressed:text-on-primary"
+            >
+              {c.label}
+            </button>
+          </li>
+        ))}
+      </ul>
 
-      <div className="lg:col-span-8">
-        <p role="status" className="pb-4 text-on-surface-variant">
-          {visibles.length === 1 ? "1 atención" : `${visibles.length} atenciones`}
-        </p>
-        {visibles.length === 0 ? (
-          <div className="border-t border-border-strong py-10">
-            <p className="titulo-m font-display font-medium">No encontramos esa atención</p>
-            <p className="mt-2 text-on-surface-variant">Prueba con otra palabra o escríbenos y te orientamos.</p>
-            <div className="mt-5 flex flex-wrap gap-3">
-              <button type="button" onClick={limpiar} className="boton boton-primario">
-                Quitar filtros
-              </button>
-              <Link href="/contacto" className="boton boton-linea">
-                Preguntar
-              </Link>
-            </div>
+      <p role="status" className="mt-8 mb-4 text-on-surface-variant">
+        {visibles.length === 1 ? "1 atención" : `${visibles.length} atenciones`}
+      </p>
+      {grupos.length === 0 && (
+        <div className="rounded-lg bg-surface p-7 sm:p-10">
+          <p className="titulo-m font-display">No encontramos esa atención</p>
+          <p className="mt-2 text-on-surface-variant">Prueba con otra palabra o escríbenos y te orientamos.</p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <button type="button" onClick={limpiar} className="boton boton-primario">
+              Quitar filtros
+            </button>
+            <Link href="/contacto" className="boton boton-linea">
+              Preguntar
+            </Link>
           </div>
-        ) : (
-          visibles.map((s) => <Ficha key={s.id} s={s} especie={especie} />)
-        )}
+        </div>
+      )}
+      <div className="space-y-4">
+        {grupos.map((g) => (
+          <section key={g.id} className="rounded-lg bg-surface px-5 py-7 sm:p-9 lg:grid lg:grid-cols-12 lg:gap-12">
+            <h2 className="titulo-l lg:col-span-4">
+              <span className="lg:sticky lg:top-32 lg:block">{g.label}</span>
+            </h2>
+            <div className="divide-y divide-border lg:col-span-8">
+              {g.servicios.map((s) => (
+                <Ficha key={s.id} s={s} especie={especie} />
+              ))}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );
@@ -139,10 +145,10 @@ function Ficha({ s, especie }: { s: Servicio; especie: Especie | "todas" }) {
   }[s.modo];
 
   return (
-    <article id={s.id} className="border-t border-border-strong py-7">
+    <article id={s.id} className="py-6 lg:first:pt-1 lg:last:pb-0">
       <div className="grid gap-x-10 gap-y-5 sm:grid-cols-[1fr_auto]">
         <div>
-          <h2 className="titulo-m">{s.nombre}</h2>
+          <h3 className="titulo-m">{s.nombre}</h3>
           <p className="mt-1.5 text-on-surface-variant">{s.resumen}</p>
           <p className="mt-2 text-sm text-outline">
             {s.especies.length === 2 ? "Perros y gatos" : s.especies[0] === "gato" ? "Solo gatos" : "Solo perros"}
@@ -152,7 +158,7 @@ function Ficha({ s, especie }: { s: Servicio; especie: Especie | "todas" }) {
         <div className="flex items-center justify-between gap-6 sm:w-56 sm:flex-col sm:items-stretch sm:justify-start sm:gap-3">
           <p className="sm:text-right">
             <span className="text-sm text-outline">Desde </span>
-            <span className="titulo-m font-display font-medium">{formatoClp(s.desde)}</span>
+            <span className="titulo-m font-display">{formatoClp(s.desde)}</span>
           </p>
           <Link href={accion.href} className={`boton px-3 ${s.modo === "directo" ? "boton-urgente" : "boton-linea"}`}>
             {accion.texto}

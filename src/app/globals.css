@@ -25,6 +25,7 @@
 
   /* Los dos extremos del degradado, y sus pasos intermedios. */
   --gato: #35363b;
+  --pardo: #574a40;
   --medio: #7b5f49;
   --perro: #d9a36a;
   --perro-suave: #f7eadc;
@@ -64,6 +65,7 @@
   --color-perro: var(--perro);
   --color-perro-suave: var(--perro-suave);
   --color-gato: var(--gato);
+  --color-pardo: var(--pardo);
   --color-medio: var(--medio);
   --color-naranja: var(--naranja);
   --color-primary-hover: var(--primary-hover);
@@ -220,6 +222,10 @@
     background: var(--surface);
     padding: 0.6rem 0.85rem;
     color: var(--on-surface);
+  }
+  .campo::placeholder {
+    color: var(--outline);
+    opacity: 1;
   }
   .campo[aria-invalid="true"] {
     border-color: var(--accent);
@@ -416,4 +422,60 @@
   from {
     transform: translateY(2.2rem);
   }
+}
+
+/* ----------------------------------------------------------------------------
+   Tarima: el mismo estudio de la portada, en chico, para abrir las interiores.
+   ------------------------------------------------------------------------- */
+.tarima {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(#e2e2e600 62%, #dedee2 84%, #f4f4f6),
+    radial-gradient(62% 60% at 68% 36%, #ffffff, #f4f4f6 75%);
+}
+.tarima .escena {
+  --alto: min(66vw, 18rem);
+  position: relative;
+  inset: auto;
+  margin: 0 auto 3rem;
+  translate: none;
+}
+.tarima .reflejo {
+  mask-image: linear-gradient(transparent 82%, #000);
+}
+.escena-solo {
+  width: auto;
+  aspect-ratio: 1500 / 1304;
+}
+.escena-solo .animal-gato {
+  right: auto;
+  left: 50%;
+  height: 100%;
+  translate: -50% 0;
+}
+@media (min-width: 1024px) {
+  .tarima .escena {
+    --alto: clamp(19rem, 27vw, 24rem);
+    margin-bottom: 4.5rem;
+  }
+}
+
+/* El teléfono de urgencias es la palabra gigante de esa página. */
+.numero {
+  container-type: inline-size;
+}
+.numero span {
+  display: block;
+  font-family: var(--font-saira), sans-serif;
+  font-size: 14.2cqi;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+/* Palabra corta (404): la misma portada, con un cuerpo que cabe en el alto. */
+.palabra-corta span {
+  font-size: min(40cqi, 26rem);
 }

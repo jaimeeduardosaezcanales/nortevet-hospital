@@ -15,7 +15,7 @@ export function meta(ruta: string, title: string, description: string): Metadata
       url: ruta,
       title: `${title} | ${SITE.name}`,
       description,
-      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Un gato y un perro sentados juntos en una banca" }],
+      images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Un golden retriever y un gato atigrado delante de la palabra Veterinaria" }],
     },
   };
 }

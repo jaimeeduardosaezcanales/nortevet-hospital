@@ -7,6 +7,7 @@ import { CONTACTO, erroresPorCampo } from "@/lib/esquemas";
 import { formatearMovil } from "@/lib/telefono";
 import { enlaceWhatsapp } from "@/lib/whatsapp";
 import { Campo } from "./Campo";
+import { Nota } from "./Nota";
 
 const VACIO = { nombre: "", telefono: "", correo: "", mensaje: "", consentimiento: false, website: "" };
 
@@ -63,18 +64,62 @@ export function FormularioContacto() {
 
   return (
     <form onSubmit={enviar} noValidate className="space-y-5 rounded-lg border border-border bg-surface p-6 sm:p-8">
-      <Campo id="nombre" label="Nombre y apellido" autoComplete="name" value={d.nombre} onChange={(e) => poner({ nombre: e.target.value })} error={errores.nombre} />
+      <Campo
+        id="nombre"
+        label="Nombre y apellido"
+        autoComplete="name"
+        value={d.nombre}
+        onChange={(e) => poner({ nombre: e.target.value })}
+        error={errores.nombre}
+      />
       <div className="grid gap-5 sm:grid-cols-2">
-        <Campo id="telefono" label="WhatsApp" type="tel" inputMode="tel" autoComplete="tel" placeholder="+56 9 1234 5678" value={d.telefono} onChange={(e) => poner({ telefono: formatearMovil(e.target.value) })} error={errores.telefono} />
-        <Campo id="correo" label="Correo" type="email" inputMode="email" autoComplete="email" placeholder="tutor@correo.cl" value={d.correo} onChange={(e) => poner({ correo: e.target.value })} error={errores.correo} />
+        <Campo
+          id="telefono"
+          label="WhatsApp"
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          placeholder="+56 9 1234 5678"
+          value={d.telefono}
+          onChange={(e) => poner({ telefono: formatearMovil(e.target.value) })}
+          error={errores.telefono}
+        />
+        <Campo
+          id="correo"
+          label="Correo"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="tutor@correo.cl"
+          value={d.correo}
+          onChange={(e) => poner({ correo: e.target.value })}
+          error={errores.correo}
+        />
       </div>
       <Campo id="mensaje" label="Tu consulta" error={errores.mensaje}>
         {(p) => <textarea {...p} rows={5} maxLength={1500} value={d.mensaje} onChange={(e) => poner({ mensaje: e.target.value })} />}
       </Campo>
-      <input type="text" name="website" value={d.website} onChange={(e) => poner({ website: e.target.value })} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px" />
+      <input
+        type="text"
+        name="website"
+        value={d.website}
+        onChange={(e) => poner({ website: e.target.value })}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+        className="absolute -left-[9999px] h-px w-px"
+      />
       <div>
         <label className="flex items-start gap-3">
-          <input id="consentimiento" type="checkbox" checked={d.consentimiento} onChange={(e) => poner({ consentimiento: e.target.checked })} aria-invalid={Boolean(errores.consentimiento)} aria-describedby={errores.consentimiento ? "consentimiento-error" : undefined} className="mt-1 h-5 w-5 shrink-0 accent-primary" />
+          <input
+            id="consentimiento"
+            type="checkbox"
+            checked={d.consentimiento}
+            onChange={(e) => poner({ consentimiento: e.target.checked })}
+            aria-invalid={Boolean(errores.consentimiento)}
+            aria-describedby={errores.consentimiento ? "consentimiento-error" : undefined}
+            className="mt-1 h-5 w-5 shrink-0 accent-primary"
+          />
           <span>Autorizo a {SITE.name} a usar estos datos solo para responderme, según la Ley 21.719.</span>
         </label>
         {errores.consentimiento && (
@@ -84,12 +129,12 @@ export function FormularioContacto() {
         )}
       </div>
       {fallo && (
-        <p role="alert" className="border-l-4 border-accent pl-4">
+        <Nota rol="alert">
           {fallo}{" "}
           <a href={porWhatsapp} target="_blank" rel="noreferrer" className="enlace">
             Enviarlo por WhatsApp
           </a>
-        </p>
+        </Nota>
       )}
       <button type="submit" disabled={estado === "enviando"} className="boton boton-primario w-full">
         {estado === "enviando" && <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" />}

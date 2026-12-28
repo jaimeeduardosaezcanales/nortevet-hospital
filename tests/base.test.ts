@@ -122,6 +122,8 @@ test("contrastes WCAG AA", () => {
     ["primary", "perro", 3],
     ["on-primary", "gato", 4.5],
     ["on-primary", "medio", 4.5],
+    ["on-primary", "pardo", 4.5],
+    ["on-deep-variant", "gato", 4.5],
     ["on-primary", "primary-hover", 4.5],
     ["perro", "primary-deep", 4.5],
     ["on-primary", "urgent", 4.5],

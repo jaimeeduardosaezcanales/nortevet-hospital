@@ -36,21 +36,44 @@ export function CarnetCompleto() {
 
   return (
     <>
-      <section className="no-imprimir shell pb-16">
-        <div className="max-w-md">
-          <Opciones legend="Paciente de ejemplo" name="paciente" opciones={ESPECIES.map((e) => ({ id: e.id, label: PACIENTES[e.id].nombre, detalle: e.label }))} valor={especie} onChange={setEspecie} columnas="grid-cols-2" />
-        </div>
-        <div className="mt-8 grid items-start gap-8 lg:grid-cols-2 lg:gap-12">
+      <section className="no-imprimir tarima">
+        <div className="shell grid items-center gap-10 pt-12 pb-14 lg:grid-cols-2 lg:gap-16 lg:pt-14 lg:pb-24">
+          <div>
+            <h1 className="titulo-xl">El carnet que no se pierde en un cajón</h1>
+            <p className="mt-5 max-w-md text-lg text-on-surface-variant">
+              Pruébalo con dos pacientes de ejemplo. Nada de lo que ves aquí corresponde a una mascota real.
+            </p>
+            <div className="mt-8 max-w-md">
+              <Opciones
+                legend="Paciente de ejemplo"
+                name="paciente"
+                opciones={ESPECIES.map((e) => ({ id: e.id, label: PACIENTES[e.id].nombre, detalle: e.label }))}
+                valor={especie}
+                onChange={setEspecie}
+                columnas="grid-cols-2"
+              />
+            </div>
+          </div>
           <TarjetaCarnet paciente={p} />
-          <div className="rounded-lg border border-border bg-surface p-5 sm:p-7">
-            <Opciones legend="Ver" name="vista" opciones={[...VISTAS]} valor={vista} onChange={setVista} columnas="grid-cols-3" />
-            <div key={vista + especie} className="aparecer mt-6">
+        </div>
+      </section>
+
+      <section className="no-imprimir shell seccion">
+        <div className="rounded-lg bg-surface px-5 py-7 sm:p-10 lg:grid lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-5">
+            <h2 className="titulo-l">La ficha de {p.nombre}</h2>
+            <div className="mt-7 lg:max-w-sm">
+              <Opciones legend="Ver" name="vista" opciones={[...VISTAS]} valor={vista} onChange={setVista} columnas="grid-cols-3 lg:grid-cols-1" />
+            </div>
+          </div>
+          <div className="mt-8 min-h-72 lg:col-span-7 lg:mt-0">
+            <div key={vista + especie} className="aparecer">
               {vista === "historial" && (
                 <ol>
                   {p.historial.map((h) => (
-                    <li key={h.hace} className="border-t border-border py-4">
+                    <li key={h.hace} className="border-t border-border py-5 first:border-0 first:pt-0">
                       <p className="font-mono text-sm text-outline">{fecha(-h.hace)}</p>
-                      <p className="mt-0.5 font-semibold">{h.titulo}</p>
+                      <p className="titulo-m mt-1 font-display">{h.titulo}</p>
                       <p className="text-on-surface-variant">{h.detalle}</p>
                     </li>
                   ))}
@@ -58,9 +81,9 @@ export function CarnetCompleto() {
               )}
               {vista === "examenes" && <PanelLaboratorio paciente={p} />}
               {vista === "receta" && (
-                <div className="border-t border-border pt-4">
+                <div>
                   <p className="font-mono text-sm text-outline">{fecha(-p.historial[0].hace)}</p>
-                  <p className="titulo-m mt-1 font-display font-medium">{p.receta.nombre}</p>
+                  <p className="titulo-l mt-1 font-display">{p.receta.nombre}</p>
                   <p className="mt-1 text-lg">{p.receta.indicacion}</p>
                   <p className="mt-5 text-sm text-on-surface-variant">Ejemplo ilustrativo. No uses esta indicación en tu mascota.</p>
                 </div>
@@ -79,20 +102,20 @@ export function CarnetCompleto() {
             </p>
             <Opciones legend="Enviar aviso" name="aviso" opciones={AVISOS} valor={aviso} onChange={setAviso} columnas="max-w-lg grid-cols-3" />
           </div>
-          <div role="status" className="rounded-lg bg-primary-deep p-5 sm:p-8">
-            <p className="text-center text-sm text-on-deep-variant">
-              Simulación del {hoy ? fechaCorta(hoy, proxima.proxima - Number(aviso)) : "…"}, 10:00
-            </p>
-            <div key={aviso + especie} className="aparecer mt-4 max-w-sm rounded-lg rounded-tl-none bg-surface p-4">
-              <p className="font-semibold text-primary">{SITE.name}</p>
-              <p className="mt-1">
-                Hola, a {p.nombre} le toca {proxima.nombre.toLowerCase()} el{" "}
-                <span className="whitespace-nowrap">{fecha(proxima.proxima)}</span>
+          <div role="status" className={`rounded-lg px-5 py-8 sm:p-12 ${especie === "gato" ? "bg-gato text-on-primary" : "bg-perro"}`}>
+            <p className="text-sm">Simulación del {hoy ? fechaCorta(hoy, proxima.proxima - Number(aviso)) : "…"}, 10:00</p>
+            <div key={aviso + especie} className="aparecer mt-4 max-w-md rounded-lg rounded-tl-none bg-surface p-5 text-on-surface sm:p-6">
+              <p className="font-semibold">{SITE.name}</p>
+              <p className="mt-1.5 text-lg leading-snug sm:text-xl">
+                Hola, a {p.nombre} le toca {proxima.nombre.toLowerCase()} el <span className="whitespace-nowrap">{fecha(proxima.proxima)}</span>
                 {aviso === "1" ? ", mañana" : `, en ${aviso} días`}. ¿Reservamos la hora?
               </p>
-              <p className="mt-1 text-right text-xs text-outline">10:00</p>
+              <p className="mt-2 text-right text-xs text-outline">10:00</p>
             </div>
-            <Link href={`/agendar?especie=${especie}&motivo=${encodeURIComponent(`${proxima.nombre} de ${p.nombre}`)}`} className="boton boton-linea mt-4 w-full max-w-sm">
+            <Link
+              href={`/agendar?especie=${especie}&motivo=${encodeURIComponent(`${proxima.nombre} de ${p.nombre}`)}`}
+              className="boton mt-4 w-full max-w-md bg-primary-deep text-on-primary hover:bg-primary-hover"
+            >
               Reservar hora
             </Link>
           </div>
@@ -134,15 +157,23 @@ export function CarnetCompleto() {
           <table className="mt-6 w-full text-left">
             <thead className="text-sm text-outline">
               <tr>
-                <th scope="col" className="pb-2 font-normal">Registro</th>
-                <th scope="col" className="pb-2 font-normal">Aplicada</th>
-                <th scope="col" className="pb-2 font-normal">Próxima</th>
+                <th scope="col" className="pb-2 font-normal">
+                  Registro
+                </th>
+                <th scope="col" className="pb-2 font-normal">
+                  Aplicada
+                </th>
+                <th scope="col" className="pb-2 font-normal">
+                  Próxima
+                </th>
               </tr>
             </thead>
             <tbody>
               {p.vacunas.map((v) => (
                 <tr key={v.nombre} className="border-t border-border">
-                  <th scope="row" className="py-2.5 pr-2 font-medium">{v.nombre}</th>
+                  <th scope="row" className="py-2.5 pr-2 font-medium">
+                    {v.nombre}
+                  </th>
                   <td className="font-mono text-xs whitespace-nowrap sm:text-sm">{fecha(v.aplicada)}</td>
                   <td className="font-mono text-xs whitespace-nowrap sm:text-sm">{fecha(v.proxima)}</td>
                 </tr>

@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, LoaderCircle, Phone } from "lucide-react";
 import { Campo } from "@/components/piezas/Campo";
+import { Nota } from "@/components/piezas/Nota";
 import { Opciones } from "@/components/piezas/Opciones";
 import { EQUIPO } from "@/data/equipo";
 import { CATEGORIAS, SERVICIOS, servicioPorId } from "@/data/servicios";
@@ -20,7 +21,19 @@ import { enlaceWhatsapp } from "@/lib/whatsapp";
 import { borradorInicial, guardarBorrador, guardarComprobante, type Borrador } from "./borrador";
 
 const TITULOS = ["Atención", "Mascota", "Día y hora", "Tus datos", "Comprobante"];
-const PASO_DE: Record<string, number> = { especie: 0, servicioId: 0, mascota: 1, sexo: 1, etapa: 1, peso: 1, raza: 1, motivo: 1, fecha: 2, hora: 2, profesionalId: 2 };
+const PASO_DE: Record<string, number> = {
+  especie: 0,
+  servicioId: 0,
+  mascota: 1,
+  sexo: 1,
+  etapa: 1,
+  peso: 1,
+  raza: 1,
+  motivo: 1,
+  fecha: 2,
+  hora: 2,
+  profesionalId: 2,
+};
 
 const PRIORIDAD = [
   { id: "verde", label: "Puede esperar", detalle: "Elijo el día" },
@@ -235,14 +248,28 @@ function Formulario({ q }: { q: URLSearchParams }) {
                     </div>
                   </div>
                 ) : (
-                  d.especie && <ElegirServicio especie={d.especie as Especie} valor={d.servicioId} onChange={(servicioId) => poner({ servicioId })} error={errores.servicioId} />
+                  d.especie && (
+                    <ElegirServicio
+                      especie={d.especie as Especie}
+                      valor={d.servicioId}
+                      onChange={(servicioId) => poner({ servicioId })}
+                      error={errores.servicioId}
+                    />
+                  )
                 )}
               </>
             )}
 
             {paso === 1 && (
               <>
-                <Campo id="mascota" label="Nombre" autoComplete="off" value={d.mascota} onChange={(e) => poner({ mascota: e.target.value })} error={errores.mascota} />
+                <Campo
+                  id="mascota"
+                  label="Nombre"
+                  autoComplete="off"
+                  value={d.mascota}
+                  onChange={(e) => poner({ mascota: e.target.value })}
+                  error={errores.mascota}
+                />
                 <Opciones
                   legend="Sexo"
                   name="sexo"
@@ -265,7 +292,15 @@ function Formulario({ q }: { q: URLSearchParams }) {
                   error={errores.etapa}
                 />
                 <div className="grid gap-7 sm:grid-cols-2">
-                  <Campo id="peso" label="Peso en kilos (opcional)" inputMode="decimal" placeholder="12,5" value={d.peso} onChange={(e) => poner({ peso: e.target.value })} error={errores.peso} />
+                  <Campo
+                    id="peso"
+                    label="Peso en kilos (opcional)"
+                    inputMode="decimal"
+                    placeholder="12,5"
+                    value={d.peso}
+                    onChange={(e) => poner({ peso: e.target.value })}
+                    error={errores.peso}
+                  />
                   <Campo id="raza" label="Raza (opcional)" value={d.raza} onChange={(e) => poner({ raza: e.target.value })} error={errores.raza} />
                 </div>
                 <Campo id="motivo" label="Motivo de la visita" ayuda="Desde cuándo, qué cambió y si toma remedios." error={errores.motivo}>
@@ -278,20 +313,69 @@ function Formulario({ q }: { q: URLSearchParams }) {
 
             {paso === 3 && (
               <>
-                <Campo id="nombre" label="Nombre y apellido" autoComplete="name" value={d.nombre} onChange={(e) => poner({ nombre: e.target.value })} error={errores.nombre} />
+                <Campo
+                  id="nombre"
+                  label="Nombre y apellido"
+                  autoComplete="name"
+                  value={d.nombre}
+                  onChange={(e) => poner({ nombre: e.target.value })}
+                  error={errores.nombre}
+                />
                 <div className="grid gap-7 sm:grid-cols-2">
-                  <Campo id="rut" label="RUT" autoComplete="off" placeholder="12.345.678-5" value={d.rut} onChange={(e) => poner({ rut: formatearRutAlEscribir(e.target.value) })} error={errores.rut} />
-                  <Campo id="telefono" label="WhatsApp" type="tel" inputMode="tel" autoComplete="tel" placeholder="+56 9 1234 5678" value={d.telefono} onChange={(e) => poner({ telefono: formatearMovil(e.target.value) })} error={errores.telefono} />
+                  <Campo
+                    id="rut"
+                    label="RUT"
+                    autoComplete="off"
+                    placeholder="12.345.678-5"
+                    value={d.rut}
+                    onChange={(e) => poner({ rut: formatearRutAlEscribir(e.target.value) })}
+                    error={errores.rut}
+                  />
+                  <Campo
+                    id="telefono"
+                    label="WhatsApp"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="+56 9 1234 5678"
+                    value={d.telefono}
+                    onChange={(e) => poner({ telefono: formatearMovil(e.target.value) })}
+                    error={errores.telefono}
+                  />
                 </div>
-                <Campo id="correo" label="Correo" type="email" inputMode="email" autoComplete="email" placeholder="tutor@correo.cl" value={d.correo} onChange={(e) => poner({ correo: e.target.value })} error={errores.correo} />
-                <input type="text" name="website" value={trampa} onChange={(e) => setTrampa(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px" />
+                <Campo
+                  id="correo"
+                  label="Correo"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="email"
+                  placeholder="tutor@correo.cl"
+                  value={d.correo}
+                  onChange={(e) => poner({ correo: e.target.value })}
+                  error={errores.correo}
+                />
+                <input
+                  type="text"
+                  name="website"
+                  value={trampa}
+                  onChange={(e) => setTrampa(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute -left-[9999px] h-px w-px"
+                />
                 <label className="flex items-start gap-4 rounded-lg border border-border-strong bg-surface p-5">
-                  <input type="checkbox" checked={d.abono} onChange={(e) => poner({ abono: e.target.checked })} className="mt-1 h-5 w-5 shrink-0 accent-primary" />
+                  <input
+                    type="checkbox"
+                    checked={d.abono}
+                    onChange={(e) => poner({ abono: e.target.checked })}
+                    className="mt-1 h-5 w-5 shrink-0 accent-primary"
+                  />
                   <span>
                     <span className="block font-semibold">Asegurar la hora con {formatoClp(ABONO_CLP)} (opcional)</span>
                     <span className="mt-1 block text-on-surface-variant">
-                      Se paga en Mercado Pago y se descuenta de la atención. Puedes cambiar la hora o pedir la devolución
-                      completa hasta 24 horas antes.
+                      Se paga en Mercado Pago y se descuenta de la atención. Puedes cambiar la hora o pedir la devolución completa hasta 24 horas
+                      antes.
                     </span>
                   </span>
                 </label>
@@ -307,8 +391,8 @@ function Formulario({ q }: { q: URLSearchParams }) {
                       className="mt-1 h-5 w-5 shrink-0 accent-primary"
                     />
                     <span>
-                      Autorizo a {SITE.name} a usar estos datos solo para gestionar esta atención, según la Ley 21.719. Puedo
-                      pedir verlos, corregirlos o borrarlos en {SITE.correo}.
+                      Autorizo a {SITE.name} a usar estos datos solo para gestionar esta atención, según la Ley 21.719. Puedo pedir verlos,
+                      corregirlos o borrarlos en {SITE.correo}.
                     </span>
                   </label>
                   {errores.consentimiento && (
@@ -322,12 +406,12 @@ function Formulario({ q }: { q: URLSearchParams }) {
           </div>
 
           {fallo && (
-            <p role="alert" className="mt-7 border-l-4 border-accent bg-surface p-4">
+            <Nota rol="alert" clase="mt-7">
               {fallo}{" "}
               <a href={enlaceWhatsapp("Hola NorteVet, no pude terminar mi reserva en la web.")} target="_blank" rel="noreferrer" className="enlace">
                 Reservar por WhatsApp
               </a>
-            </p>
+            </Nota>
           )}
 
           {!grave && (
@@ -345,7 +429,11 @@ function Formulario({ q }: { q: URLSearchParams }) {
                     <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden="true" /> Reservando
                   </>
                 ) : paso === 3 ? (
-                  d.abono ? "Reservar y pagar abono" : "Confirmar reserva"
+                  d.abono ? (
+                    "Reservar y pagar abono"
+                  ) : (
+                    "Confirmar reserva"
+                  )
                 ) : (
                   <>
                     Continuar <ArrowRight className="h-5 w-5" aria-hidden="true" />
@@ -362,19 +450,22 @@ function Formulario({ q }: { q: URLSearchParams }) {
   );
 }
 
+/** El degradado de la portada marca cuánto falta. */
+const AVANCE = ["bg-primary", "bg-gato", "bg-pardo", "bg-medio", "bg-perro"];
+
 export function Progreso({ paso }: { paso: number }) {
   return (
     <div className="no-imprimir">
       <ol aria-label="Avance de la reserva" className="grid grid-cols-5 gap-1.5 sm:gap-3">
-      {TITULOS.map((t, i) => (
-        <li key={t} aria-current={i === paso ? "step" : undefined}>
-          <span aria-hidden="true" className={`block h-1.5 transition-colors ${i <= paso ? "bg-primary" : "bg-border"}`} />
-          <span className={`mt-2 hidden items-center gap-1.5 text-sm sm:flex ${i === paso ? "font-semibold text-primary" : "text-outline"}`}>
-            {i < paso && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
-            {t}
-          </span>
-        </li>
-      ))}
+        {TITULOS.map((t, i) => (
+          <li key={t} aria-current={i === paso ? "step" : undefined}>
+            <span aria-hidden="true" className={`block h-2 rounded-full transition-colors ${i <= paso ? AVANCE[i] : "bg-border"}`} />
+            <span className={`mt-2 hidden items-center gap-1.5 text-sm sm:flex ${i === paso ? "font-semibold text-primary" : "text-outline"}`}>
+              {i < paso && <Check className="h-4 w-4 text-primary" aria-hidden="true" />}
+              {t}
+            </span>
+          </li>
+        ))}
       </ol>
       <p className="mt-2 text-sm font-semibold text-primary sm:hidden">
         Paso {paso + 1} de {TITULOS.length}: {TITULOS[paso].toLowerCase()}
@@ -423,7 +514,17 @@ function ElegirServicio({ especie, valor, onChange, error }: { especie: Especie;
   );
 }
 
-function ElegirHora({ d, poner, errores, ahora }: { d: Borrador; poner: (c: Partial<Borrador>) => void; errores: Record<string, string>; ahora: Date }) {
+function ElegirHora({
+  d,
+  poner,
+  errores,
+  ahora,
+}: {
+  d: Borrador;
+  poner: (c: Partial<Borrador>) => void;
+  errores: Record<string, string>;
+  ahora: Date;
+}) {
   const dias = proximosDias(ahora);
   const cupos = d.fecha ? cuposDelDia(d.fecha, ahora) : [];
   const corto = (f: string, o: Intl.DateTimeFormatOptions) =>
@@ -520,7 +621,7 @@ function Resumen({ d, irA, paso }: { d: Borrador; irA: (p: number) => void; paso
   ];
   return (
     <aside aria-label="Resumen de la reserva" className="lg:col-span-5">
-      <div className="rounded-lg border border-border bg-surface p-6 sm:p-7 lg:sticky lg:top-36">
+      <div className="rounded-lg bg-surface p-6 sm:p-8 lg:sticky lg:top-32">
         <h2 className="titulo-m">Tu reserva</h2>
         <ul className="mt-4">
           {filas.map((f) => (
