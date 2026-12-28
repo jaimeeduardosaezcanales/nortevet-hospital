@@ -1,22 +1,27 @@
 "use client";
 
-export default function GlobalError({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+import { useEffect } from "react";
+import { SITE } from "@/data/sitio";
+
+export default function ErrorDePagina({ error, retry }: { error: unknown; retry: () => void }) {
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
   return (
-    <main className="shell flex min-h-[70dvh] flex-col items-center justify-center text-center">
-      <p className="type-label">Error inesperado</p>
-      <h1 className="type-h2 mt-3 text-on-surface">Ocurrió un problema al cargar esta vista</h1>
-      <button
-        type="button"
-        onClick={reset}
-        className="mt-6 inline-flex h-11 items-center justify-center rounded-xl bg-primary px-5 text-sm font-medium text-on-primary cursor-pointer"
-      >
-        Reintentar
-      </button>
-    </main>
+    <section className="shell flex min-h-[60dvh] flex-col justify-center py-16">
+      <h1 className="titulo-l max-w-xl">No pudimos cargar esta página</h1>
+      <p className="mt-4 max-w-md text-lg text-on-surface-variant">
+        Vuelve a intentarlo. Si es una urgencia, no esperes: llama.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <button type="button" onClick={retry} className="boton boton-primario">
+          Reintentar
+        </button>
+        <a href={`tel:${SITE.telefono}`} className="boton boton-linea">
+          Llamar al {SITE.telefonoVisible}
+        </a>
+      </div>
+    </section>
   );
 }

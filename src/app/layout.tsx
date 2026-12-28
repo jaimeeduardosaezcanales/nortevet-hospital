@@ -1,31 +1,45 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { BarraMovil } from "@/components/estructura/BarraMovil";
+import { BotonWhatsapp } from "@/components/estructura/BotonWhatsapp";
+import { Encabezado } from "@/components/estructura/Encabezado";
+import { Pie } from "@/components/estructura/Pie";
+import { SITE } from "@/data/sitio";
 import { fontVariables } from "@/lib/fonts";
-import { SITE } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
-  title: {
-    default: `${SITE.name} — ${SITE.tagline}`,
-    template: `%s | ${SITE.name}`,
-  },
+  title: { default: `${SITE.name}, hospital veterinario 24/7 en ${SITE.ciudad}`, template: `%s | ${SITE.name}` },
   description: SITE.description,
-  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
-    locale: SITE.locale,
-    url: SITE.url,
+    locale: "es_CL",
     siteName: SITE.name,
-    title: `${SITE.name} — ${SITE.tagline}`,
-    description: SITE.description,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Un gato y un perro sentados juntos en una banca" }],
   },
+  twitter: { card: "summary_large_image" },
+  robots: SITE.indexar ? undefined : { index: false, follow: false },
+  formatDetection: { telephone: false },
 };
+
+export const viewport: Viewport = { themeColor: "#0b3b36" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={SITE.lang} className={fontVariables}>
-      
-      <body className="min-h-dvh bg-bg text-on-surface antialiased">{children}</body>
+    <html lang="es-CL" className={fontVariables}>
+      <body>
+        <a
+          href="#contenido"
+          className="fixed top-2 left-2 z-[60] -translate-y-20 rounded-md bg-surface px-4 py-3 font-semibold focus:translate-y-0"
+        >
+          Saltar al contenido
+        </a>
+        <Encabezado />
+        <main id="contenido">{children}</main>
+        <Pie />
+        <BarraMovil />
+        <BotonWhatsapp />
+      </body>
     </html>
   );
 }

@@ -1,13 +1,10 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { NAV, SITE } from "@/data/sitio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: SITE.url,
-      lastModified: new Date(),
-      changeFrequency: "weekly",
-      priority: 1,
-    },
-  ];
+  return ["", ...NAV.map((n) => n.href), "/agendar"].map((ruta) => ({
+    url: `${SITE.url}${ruta}`,
+    changeFrequency: "monthly",
+    priority: ruta === "" ? 1 : 0.8,
+  }));
 }
