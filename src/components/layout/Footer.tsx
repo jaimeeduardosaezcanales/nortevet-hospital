@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CLINIC } from "@/data/clinic";
 import { SITE } from "@/lib/site";
 
 export function Footer() {
@@ -9,7 +10,7 @@ export function Footer() {
           <p className="font-display text-base font-semibold text-on-surface">{SITE.name}</p>
           <p className="mt-1 max-w-md text-sm text-on-surface-variant">{SITE.tagline}</p>
           <p className="mt-3 text-xs text-outline">
-            {SITE.city} · {SITE.email} · {SITE.phoneDisplay}
+            {CLINIC.address} · {SITE.phoneDisplay}
           </p>
         </div>
 
@@ -20,7 +21,7 @@ export function Footer() {
           <a href={SITE.whatsappHref()} target="_blank" rel="noreferrer" className="hover:text-on-surface">
             WhatsApp
           </a>
-          <span>© {new Date().getFullYear()} {SITE.name}. Desarrollado con Studio Onyx.</span>
+          <span>© {new Date().getFullYear()} {SITE.name}. Sitio de muestra de Studio Onyx.</span>
         </div>
       </div>
     </footer>

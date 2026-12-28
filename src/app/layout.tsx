@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,
+  robots: { index: false, follow: false },
   openGraph: {
     type: "website",
     locale: SITE.locale,

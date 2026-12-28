@@ -6,18 +6,9 @@ import { Menu, X } from "lucide-react";
 import { SITE } from "@/lib/site";
 
 const NAV_LINKS = [
-  {
-    "label": "Especialidades",
-    "href": "#especialidades"
-  },
-  {
-    "label": "Agendar",
-    "href": "#agendar"
-  },
-  {
-    "label": "Ubicación",
-    "href": "#ubicacion"
-  }
+  { label: "Servicios", href: "#servicios" },
+  { label: "Horario", href: "#horario" },
+  { label: "Preguntas", href: "#preguntas" },
 ];
 
 export function Navbar({ ctaLabel = "Contactar", ctaHref = "#contacto" }: { ctaLabel?: string; ctaHref?: string }) {

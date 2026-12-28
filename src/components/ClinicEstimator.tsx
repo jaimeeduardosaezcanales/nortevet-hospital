@@ -8,60 +8,15 @@ import { CLINIC, TREATMENTS, formatClp } from "@/data/clinic";
 
 export function ClinicEstimator() {
   const [selectedId, setSelectedId] = useState<string>(TREATMENTS[0].id);
-  const [status, setStatus] = useState<"idle" | "submitting" | "sent" | "error">("idle");
-  const [feedback, setFeedback] = useState("");
+  const [step, setStep] = useState<"form" | "pay" | "done">("form");
   const [payDeposit, setPayDeposit] = useState(false);
 
   const selected = TREATMENTS.find((t) => t.id === selectedId) || TREATMENTS[0];
 
-  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  // Demo: no hay envíos ni cobros, solo cambia lo que se muestra.
+  function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus("submitting");
-    setFeedback("");
-    const fd = new FormData(e.currentTarget);
-
-    const payload = {
-      nombre: String(fd.get("nombre") || "").trim(),
-      rut: String(fd.get("rut") || "").trim(),
-      telefono: String(fd.get("telefono") || "").trim(),
-      email: String(fd.get("email") || "").trim(),
-      tratamiento: selected.name,
-      consentimientoLey21719: fd.get("consent") === "on",
-    };
-
-    try {
-      const res = await fetch("/api/leads/ingest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok || !data.ok) throw new Error(data.error || "No pudimos registrar tu solicitud.");
-
-      if (payDeposit) {
-        const mpRes = await fetch("/api/checkout/mercadopago", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            nombre: payload.nombre,
-            email: payload.email,
-            tratamiento: selected.name,
-          }),
-        });
-        const mpData = (await mpRes.json()) as { init_point?: string; error?: string };
-        if (mpRes.ok && mpData.init_point) {
-          window.location.href = mpData.init_point;
-          return;
-        }
-      }
-
-      setStatus("sent");
-      setFeedback("Solicitud registrada. Nuestro equipo te confirmará horario por WhatsApp.");
-      e.currentTarget.reset();
-    } catch (err) {
-      setStatus("error");
-      setFeedback(err instanceof Error ? err.message : "Error inesperado.");
-    }
+    setStep(payDeposit ? "pay" : "done");
   }
 
   return (
@@ -74,7 +29,10 @@ export function ClinicEstimator() {
             <button
               key={t.id}
               type="button"
-              onClick={() => setSelectedId(t.id)}
+              onClick={() => {
+                setSelectedId(t.id);
+                setStep("form");
+              }}
               className={`w-full cursor-pointer rounded-xl border p-4 text-left transition-colors ${
                 active
                   ? "border-primary bg-surface-alt"
@@ -94,7 +52,7 @@ export function ClinicEstimator() {
       </div>
 
       <Card className="lg:col-span-3">
-        <p className="type-label mb-4">2. Tus datos para agendar con {CLINIC.doctor}</p>
+        <p className="type-label mb-4">2. Reserva de ejemplo con {CLINIC.doctor}</p>
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="block text-sm">
@@ -103,17 +61,8 @@ export function ClinicEstimator() {
                 required
                 name="nombre"
                 type="text"
-                placeholder="Ej: Camila Rojas"
-                className="h-11 w-full rounded-[10px] border border-ghost-strong bg-bg px-3.5 text-sm text-on-surface"
-              />
-            </label>
-            <label className="block text-sm">
-              <span className="mb-1.5 block text-on-surface-variant">RUT (sin puntos)</span>
-              <input
-                required
-                name="rut"
-                type="text"
-                placeholder="12345678-9"
+                readOnly
+                value="Paciente de ejemplo"
                 className="h-11 w-full rounded-[10px] border border-ghost-strong bg-bg px-3.5 text-sm text-on-surface"
               />
             </label>
@@ -125,7 +74,8 @@ export function ClinicEstimator() {
                 required
                 name="telefono"
                 type="tel"
-                placeholder="+56 9 1234 5678"
+                readOnly
+                value="+56 9 1234 5678"
                 className="h-11 w-full rounded-[10px] border border-ghost-strong bg-bg px-3.5 text-sm text-on-surface"
               />
             </label>
@@ -135,7 +85,8 @@ export function ClinicEstimator() {
                 required
                 name="email"
                 type="email"
-                placeholder="paciente@correo.cl"
+                readOnly
+                value="paciente@demo.cl"
                 className="h-11 w-full rounded-[10px] border border-ghost-strong bg-bg px-3.5 text-sm text-on-surface"
               />
             </label>
@@ -156,37 +107,49 @@ export function ClinicEstimator() {
             </span>
           </label>
 
-          <label className="flex cursor-pointer items-start gap-2.5 text-xs text-outline">
-            <input required name="consent" type="checkbox" className="mt-0.5" />
-            <span>
-              Autorizo el tratamiento de mis datos de contacto para gestionar mi cita clínica conforme
-              a la Ley 21.719 y Ley 20.584.
-            </span>
-          </label>
+          <p className="text-xs text-outline">
+            Demostración: los datos son de ejemplo. No se envía, guarda ni cobra nada.
+          </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button type="submit" disabled={status === "submitting"}>
-              <CalendarCheck className="h-4 w-4" />
-              {status === "submitting"
-                ? "Procesando..."
-                : payDeposit
+          {step === "form" && (
+            <div className="flex flex-wrap items-center gap-4 pt-2">
+              <Button type="submit">
+                <CalendarCheck className="h-4 w-4" />
+                {payDeposit
                   ? `Reservar y abonar ${formatClp(CLINIC.abonoMontoClp)}`
                   : "Solicitar evaluación"}
-            </Button>
-            <span className="inline-flex items-center gap-1.5 text-xs text-outline">
-              <ShieldCheck className="h-4 w-4 text-primary" /> Ficha protegida en Clinyx
-            </span>
-          </div>
-
-          {feedback && (
-            <p
-              role="status"
-              aria-live="polite"
-              className={`text-sm ${status === "error" ? "text-red-500" : "text-primary"}`}
-            >
-              {feedback}
-            </p>
+              </Button>
+              <span className="inline-flex items-center gap-1.5 text-xs text-outline">
+                <ShieldCheck className="h-4 w-4 text-primary" /> Se integra con Clinyx
+              </span>
+            </div>
           )}
+
+          {step === "pay" && (
+            <div className="space-y-3 rounded-xl border border-primary bg-surface-alt p-4">
+              <p className="type-label">Pago simulado</p>
+              <p className="text-sm text-on-surface">
+                Abono de {formatClp(CLINIC.abonoMontoClp)} por {selected.name}
+              </p>
+              <Button type="button" onClick={() => setStep("done")}>
+                Simular pago aprobado
+              </Button>
+            </div>
+          )}
+
+          <div role="status" aria-live="polite">
+            {step === "done" && (
+              <div className="space-y-3 rounded-xl border border-primary bg-surface-alt p-4 text-sm text-on-surface">
+                <p>
+                  Así vería tu paciente la confirmación: solicitud de {selected.name} registrada
+                  {payDeposit ? `, con abono de ${formatClp(CLINIC.abonoMontoClp)}` : ""}.
+                </p>
+                <Button type="button" onClick={() => setStep("form")}>
+                  Repetir demostración
+                </Button>
+              </div>
+            )}
+          </div>
         </form>
       </Card>
     </div>

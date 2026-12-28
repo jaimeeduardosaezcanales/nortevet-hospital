@@ -191,3 +191,21 @@
     color-scheme: light;
   }
 }
+
+.bg-hero {
+  background-color: #efeff0;
+}
+
+.hero-word {
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: min(13.2vw, 11.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  text-align: center;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #1c1c1e 30%, #6b6b70 60%, #c99b66);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
